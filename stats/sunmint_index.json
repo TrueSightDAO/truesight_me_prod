@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-11-28T20:30:51Z",
+  "generated_at_utc": "2026-11-29T07:54:38Z",
   "source_script": "https://github.com/TrueSightDAO/truesight_me_beta/blob/main/scripts/build_stats_current.py",
   "schema": "sunmint_index/1",
   "north_star": {
@@ -182,12 +182,12 @@
     "source": "https://raw.githubusercontent.com/TrueSightDAO/sunmint/main/farms/index.json"
   },
   "media": {
-    "farm_count": 21,
+    "farm_count": 22,
     "totals": {
-      "items": 1320,
-      "videos": 817,
+      "items": 1542,
+      "videos": 1039,
       "photos": 503,
-      "published_youtube": 525,
+      "published_youtube": 561,
       "transcribed": 278
     },
     "per_farm": [
@@ -202,6 +202,19 @@
         "published_youtube": 16,
         "transcribed": 16,
         "updated": "2026-09-06",
+        "s3_archive_prefix": null
+      },
+      {
+        "farm_id": "vivi-jesus-do-deus-itacare",
+        "farm_name": "Vivi — Jesus Do Deus (Itacaré, Bahia)",
+        "region": "Itacaré, Bahia, Brazil",
+        "manifest_url": "https://raw.githubusercontent.com/TrueSightDAO/farm_media_manifests/main/vivi-jesus-do-deus-itacare.json",
+        "items": 222,
+        "videos": 222,
+        "photos": 0,
+        "published_youtube": 36,
+        "transcribed": 0,
+        "updated": "2026-11-29",
         "s3_archive_prefix": null
       },
       {
