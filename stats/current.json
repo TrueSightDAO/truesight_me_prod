@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-11-29T07:54:38Z",
+  "generated_at_utc": "2026-11-29T20:51:16Z",
   "regenerated_by": "https://github.com/TrueSightDAO/truesight_me_beta/blob/main/.github/workflows/stats-refresh.yml",
   "source_script": "https://github.com/TrueSightDAO/truesight_me_beta/blob/main/scripts/build_stats_current.py",
   "llms_orientation": "https://truesight.me/llms.txt",
@@ -8,7 +8,7 @@
     "mission": "Restore 10,000 hectares of Amazon rainforest."
   },
   "members": {
-    "generated_at": "2026-11-29T04:42:50Z",
+    "generated_at": "2026-11-29T15:01:01Z",
     "total_contributors": 500,
     "total_tdg_controlled_sum": 2489833.1,
     "governors_count": 10,
@@ -97,7 +97,7 @@
     "directory_url": "https://truesight.me/members.html"
   },
   "treasury": {
-    "generated_at": "2026-11-29T07:48:36.984Z",
+    "generated_at": "2026-11-29T20:48:36.618Z",
     "schema_version": 5,
     "trigger": "cron",
     "currency_totals": {
@@ -824,6 +824,14 @@
           "Main Ledger": 89.0
         }
       },
+      "Joyberg kraft cash envelope 6.5x3.2in (per piece, Amazon 111-8856757-9215427)": {
+        "total_quantity": 120.0,
+        "total_value_usd": 7.59,
+        "item_count": 1,
+        "ledger_breakdown": {
+          "Main Ledger": 120.0
+        }
+      },
       "Kala Professional Insect Killer 16W - Mercado Livre MLB20684318 - Ilheus Warehouse": {
         "total_quantity": 1.0,
         "total_value_usd": 44.11,
@@ -993,12 +1001,12 @@
         }
       },
       "USD": {
-        "total_quantity": 7076.9,
-        "total_value_usd": 7076.9,
+        "total_quantity": 7069.31,
+        "total_value_usd": 7069.31,
         "item_count": 1,
         "ledger_breakdown": {
           "AGL15": 2450.5,
-          "Main Ledger": 1910.77,
+          "Main Ledger": 1903.18,
           "AGL6": 1352.59,
           "AGL14": 764.5,
           "AGL10": 347.83,
@@ -1036,17 +1044,17 @@
   },
   "inventory": {
     "stores": {
-      "generated_at": "2026-11-29T03:28:44.504Z",
+      "generated_at": "2026-11-29T15:37:49.000Z",
       "store_count": 0,
       "line_items": 16
     },
     "partners": {
-      "generated_at": "2026-11-28T15:35:55.000Z",
+      "generated_at": "2026-11-29T15:37:49.000Z",
       "partner_count": 22
     }
   },
   "sunmint": {
-    "generated_at_utc": "2026-11-29T07:54:38Z",
+    "generated_at_utc": "2026-11-29T20:51:16Z",
     "source_script": "https://github.com/TrueSightDAO/truesight_me_beta/blob/main/scripts/build_stats_current.py",
     "schema": "sunmint_index/1",
     "north_star": {
@@ -1235,7 +1243,7 @@
         "videos": 1039,
         "photos": 503,
         "published_youtube": 561,
-        "transcribed": 278
+        "transcribed": 322
       },
       "per_farm": [
         {
@@ -1325,7 +1333,7 @@
           "videos": 71,
           "photos": 0,
           "published_youtube": 71,
-          "transcribed": 0,
+          "transcribed": 44,
           "updated": "2026-09-01",
           "s3_archive_prefix": null
         },
