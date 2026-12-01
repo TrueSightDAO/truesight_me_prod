@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-11-30T08:56:42Z",
+  "generated_at_utc": "2026-12-01T03:04:27Z",
   "source_script": "https://github.com/TrueSightDAO/truesight_me_beta/blob/main/scripts/build_stats_current.py",
   "schema": "sunmint_index/1",
   "north_star": {
@@ -10,8 +10,8 @@
   "trees": {
     "total": 462,
     "by_status": {
-      "LINKED": 16,
-      "NEW": 446
+      "LINKED": 20,
+      "NEW": 442
     },
     "by_species": {
       "Cacao - Forestero": 281,
@@ -188,7 +188,7 @@
       "videos": 1039,
       "photos": 503,
       "published_youtube": 561,
-      "transcribed": 322
+      "transcribed": 355
     },
     "per_farm": [
       {
@@ -278,7 +278,7 @@
         "videos": 71,
         "photos": 0,
         "published_youtube": 71,
-        "transcribed": 44,
+        "transcribed": 64,
         "updated": "2026-09-01",
         "s3_archive_prefix": null
       },
@@ -317,7 +317,7 @@
         "videos": 13,
         "photos": 46,
         "published_youtube": 13,
-        "transcribed": 0,
+        "transcribed": 13,
         "updated": "2026-09-10",
         "s3_archive_prefix": null
       },
