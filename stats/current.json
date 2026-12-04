@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-04T08:07:11Z",
+  "generated_at_utc": "2026-12-04T21:08:59Z",
   "regenerated_by": "https://github.com/TrueSightDAO/truesight_me_beta/blob/main/.github/workflows/stats-refresh.yml",
   "source_script": "https://github.com/TrueSightDAO/truesight_me_beta/blob/main/scripts/build_stats_current.py",
   "llms_orientation": "https://truesight.me/llms.txt",
@@ -8,7 +8,7 @@
     "mission": "Restore 10,000 hectares of Amazon rainforest."
   },
   "members": {
-    "generated_at": "2026-12-04T07:05:23Z",
+    "generated_at": "2026-12-04T16:35:04Z",
     "total_contributors": 500,
     "total_tdg_controlled_sum": 2490941.1,
     "governors_count": 10,
@@ -28,6 +28,14 @@
         "tdg_controlled": 66316.0,
         "contribution_count": 62,
         "profile_url": "https://truesight.me/credentials/#jacob-nelan"
+      },
+      {
+        "display_name": "Matheus Reis",
+        "slug": "matheus-reis",
+        "voting_power_pct": 1.2,
+        "tdg_controlled": 30036.0,
+        "contribution_count": 180,
+        "profile_url": "https://truesight.me/credentials/#matheus-reis"
       },
       {
         "display_name": "Kirsten Ritschel",
@@ -78,14 +86,6 @@
         "profile_url": "https://truesight.me/credentials/#paloma"
       },
       {
-        "display_name": "Lucas Root",
-        "slug": "lucas-root",
-        "voting_power_pct": 0.02,
-        "tdg_controlled": 425.0,
-        "contribution_count": 4,
-        "profile_url": "https://truesight.me/credentials/#lucas-root"
-      },
-      {
         "display_name": "Claude",
         "slug": "claude",
         "voting_power_pct": 0.01,
@@ -97,7 +97,7 @@
     "directory_url": "https://truesight.me/members.html"
   },
   "treasury": {
-    "generated_at": "2026-12-04T07:48:44.502Z",
+    "generated_at": "2026-12-04T20:48:37.378Z",
     "schema_version": 5,
     "trigger": "cron",
     "currency_totals": {
@@ -1052,17 +1052,17 @@
   },
   "inventory": {
     "stores": {
-      "generated_at": "2026-12-03T07:30:01.000Z",
+      "generated_at": "2026-12-04T14:55:55.000Z",
       "store_count": 0,
       "line_items": 16
     },
     "partners": {
-      "generated_at": "2026-12-03T07:30:01.000Z",
+      "generated_at": "2026-12-04T14:55:55.000Z",
       "partner_count": 22
     }
   },
   "sunmint": {
-    "generated_at_utc": "2026-12-04T08:07:11Z",
+    "generated_at_utc": "2026-12-04T21:08:59Z",
     "source_script": "https://github.com/TrueSightDAO/truesight_me_beta/blob/main/scripts/build_stats_current.py",
     "schema": "sunmint_index/1",
     "north_star": {
