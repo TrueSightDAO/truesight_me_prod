@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-06T08:05:17Z",
+  "generated_at_utc": "2026-12-06T20:52:58Z",
   "regenerated_by": "https://github.com/TrueSightDAO/truesight_me_beta/blob/main/.github/workflows/stats-refresh.yml",
   "source_script": "https://github.com/TrueSightDAO/truesight_me_beta/blob/main/scripts/build_stats_current.py",
   "llms_orientation": "https://truesight.me/llms.txt",
@@ -8,7 +8,7 @@
     "mission": "Restore 10,000 hectares of Amazon rainforest."
   },
   "members": {
-    "generated_at": "2026-12-06T03:29:48Z",
+    "generated_at": "2026-12-06T18:28:17Z",
     "total_contributors": 500,
     "total_tdg_controlled_sum": 2490941.1,
     "governors_count": 10,
@@ -97,7 +97,7 @@
     "directory_url": "https://truesight.me/members.html"
   },
   "treasury": {
-    "generated_at": "2026-12-06T07:48:31.938Z",
+    "generated_at": "2026-12-06T20:48:37.104Z",
     "schema_version": 5,
     "trigger": "cron",
     "currency_totals": {
@@ -1053,17 +1053,17 @@
   },
   "inventory": {
     "stores": {
-      "generated_at": "2026-12-05T15:41:52.000Z",
+      "generated_at": "2026-12-06T15:43:37.000Z",
       "store_count": 0,
       "line_items": 16
     },
     "partners": {
-      "generated_at": "2026-12-05T15:41:52.000Z",
+      "generated_at": "2026-12-06T15:43:37.000Z",
       "partner_count": 22
     }
   },
   "sunmint": {
-    "generated_at_utc": "2026-12-06T08:05:17Z",
+    "generated_at_utc": "2026-12-06T20:52:58Z",
     "source_script": "https://github.com/TrueSightDAO/truesight_me_beta/blob/main/scripts/build_stats_current.py",
     "schema": "sunmint_index/1",
     "north_star": {
@@ -1072,21 +1072,21 @@
       "progress_pct": 4.2421
     },
     "trees": {
-      "total": 462,
+      "total": 467,
       "by_status": {
         "LINKED": 20,
-        "NEW": 442
+        "NEW": 447
       },
       "by_species": {
-        "Cacao - Forestero": 281,
+        "Cacao - Forestero": 284,
         "Cacau - Hybrid": 114,
-        "Cacao - Criolla": 49,
+        "Cacao - Criolla": 50,
         "Cumaru": 10,
         "Cacau enxertado": 4,
+        "Café": 2,
         "Bougainvillea": 1,
         "Cacau": 1,
-        "Sumaúma": 1,
-        "Café": 1
+        "Sumaúma": 1
       },
       "source": "https://raw.githubusercontent.com/TrueSightDAO/sunmint/main/trees/index.geojson"
     },
