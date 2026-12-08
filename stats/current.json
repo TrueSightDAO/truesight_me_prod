@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-08T02:31:36Z",
+  "generated_at_utc": "2026-12-08T18:59:37Z",
   "regenerated_by": "https://github.com/TrueSightDAO/truesight_me_beta/blob/main/.github/workflows/stats-refresh.yml",
   "source_script": "https://github.com/TrueSightDAO/truesight_me_beta/blob/main/scripts/build_stats_current.py",
   "llms_orientation": "https://truesight.me/llms.txt",
@@ -8,7 +8,7 @@
     "mission": "Restore 10,000 hectares of Amazon rainforest."
   },
   "members": {
-    "generated_at": "2026-12-08T01:02:49Z",
+    "generated_at": "2026-12-08T15:52:26Z",
     "total_contributors": 500,
     "total_tdg_controlled_sum": 2490941.1,
     "governors_count": 10,
@@ -97,7 +97,7 @@
     "directory_url": "https://truesight.me/members.html"
   },
   "treasury": {
-    "generated_at": "2026-12-08T01:48:43.337Z",
+    "generated_at": "2026-12-08T18:48:37.795Z",
     "schema_version": 5,
     "trigger": "cron",
     "currency_totals": {
@@ -255,11 +255,11 @@
         }
       },
       "Agroverse 81% Cacao Chocolate Bar 50g | Oscar Cacao Nibs | Kirsten 20261027 | San Francisco - MAIN": {
-        "total_quantity": 31.0,
-        "total_value_usd": 83.98,
+        "total_quantity": 30.0,
+        "total_value_usd": 81.27,
         "item_count": 1,
         "ledger_breakdown": {
-          "Main Ledger": 31.0
+          "Main Ledger": 30.0
         }
       },
       "Agroverse 81% Cacao Chocolate Bar 50g | Vivi Cacao Nibs | Kirsten 20261025 | San Francisco - AGL13": {
@@ -568,11 +568,11 @@
         }
       },
       "Cacao Tree To Be Planted": {
-        "total_quantity": 402.0,
-        "total_value_usd": -603.0,
+        "total_quantity": 403.0,
+        "total_value_usd": -604.5,
         "item_count": 1,
         "ledger_breakdown": {
-          "Main Ledger": 402.0
+          "Main Ledger": 403.0
         }
       },
       "Canopy 4ft X 6ft with 2 years warranty": {
@@ -1001,16 +1001,16 @@
         }
       },
       "USD": {
-        "total_quantity": 7337.0,
-        "total_value_usd": 7337.0,
+        "total_quantity": 7431.86,
+        "total_value_usd": 7431.86,
         "item_count": 1,
         "ledger_breakdown": {
-          "Main Ledger": 2344.5,
+          "Main Ledger": 2379.36,
           "AGL15": 2023.06,
           "AGL6": 1369.59,
           "AGL14": 764.5,
           "AGL10": 347.83,
-          "AGL8": 209.74,
+          "AGL8": 269.74,
           "AGL13": 93.6,
           "BEC": 93.12,
           "AGL16": 75.07,
@@ -1018,11 +1018,11 @@
         }
       },
       "USD - provisions for voting rights cash out": {
-        "total_quantity": 60.29,
-        "total_value_usd": 60.29,
+        "total_quantity": 60.43,
+        "total_value_usd": 60.43,
         "item_count": 1,
         "ledger_breakdown": {
-          "Main Ledger": 60.29
+          "Main Ledger": 60.43
         }
       },
       "USDT": {
@@ -1045,17 +1045,17 @@
   },
   "inventory": {
     "stores": {
-      "generated_at": "2026-12-07T19:41:51.000Z",
+      "generated_at": "2026-12-08T18:34:29.000Z",
       "store_count": 0,
       "line_items": 16
     },
     "partners": {
-      "generated_at": "2026-12-07T19:41:51.000Z",
-      "partner_count": 22
+      "generated_at": "2026-12-08T18:34:29.000Z",
+      "partner_count": 21
     }
   },
   "sunmint": {
-    "generated_at_utc": "2026-12-08T02:31:36Z",
+    "generated_at_utc": "2026-12-08T18:59:37Z",
     "source_script": "https://github.com/TrueSightDAO/truesight_me_beta/blob/main/scripts/build_stats_current.py",
     "schema": "sunmint_index/1",
     "north_star": {
@@ -1066,8 +1066,8 @@
     "trees": {
       "total": 500,
       "by_status": {
-        "LINKED": 20,
-        "NEW": 480
+        "LINKED": 25,
+        "NEW": 475
       },
       "by_species": {
         "Cacao - Forestero": 317,

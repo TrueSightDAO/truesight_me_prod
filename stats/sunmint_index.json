@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-08T02:31:36Z",
+  "generated_at_utc": "2026-12-08T18:59:37Z",
   "source_script": "https://github.com/TrueSightDAO/truesight_me_beta/blob/main/scripts/build_stats_current.py",
   "schema": "sunmint_index/1",
   "north_star": {
@@ -10,8 +10,8 @@
   "trees": {
     "total": 500,
     "by_status": {
-      "LINKED": 20,
-      "NEW": 480
+      "LINKED": 25,
+      "NEW": 475
     },
     "by_species": {
       "Cacao - Forestero": 317,

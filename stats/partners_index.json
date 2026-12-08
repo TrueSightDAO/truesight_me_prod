@@ -1,8 +1,8 @@
 {
-  "generated_at_utc": "2026-12-08T02:31:39Z",
+  "generated_at_utc": "2026-12-08T18:59:41Z",
   "source": "https://raw.githubusercontent.com/TrueSightDAO/agroverse-inventory/main/partners-inventory.json",
   "interpretation_hint": "Active Agroverse partner storage points. Each entry: partner slug, active SKU count, total inventory units across SKUs, and the top-3 products by stock. Use this for 'which partners are currently carrying inventory?' / 'who has the most stock?' / 'where can someone buy product X?'. The full per-item detail (price, GTIN, image, farm of origin, shipment ID) is at the source URL above. Partner location / region is NOT carried here — for region grouping you'd need the Agroverse Partners sheet, which requires authenticated access.",
-  "total_active_partners": 22,
+  "total_active_partners": 21,
   "partners": [
     {
       "slug": "kikis-cocoa",
@@ -111,20 +111,6 @@
           "product_id": "oscar-bahia-ceremonial-cacao-200g",
           "product_name": "Ceremonial Cacao – Oscar",
           "inventory": 10,
-          "shipment": "AGL4",
-          "farm": "Oscar"
-        }
-      ]
-    },
-    {
-      "slug": "secrets-of-garden-slo",
-      "active_sku_count": 1,
-      "total_inventory_units": 9,
-      "top_products": [
-        {
-          "product_id": "oscar-bahia-ceremonial-cacao-200g",
-          "product_name": "Ceremonial Cacao – Oscar",
-          "inventory": 9,
           "shipment": "AGL4",
           "farm": "Oscar"
         }
