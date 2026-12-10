@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-10T03:33:38Z",
+  "generated_at_utc": "2026-12-10T23:27:16Z",
   "regenerated_by": "https://github.com/TrueSightDAO/truesight_me_beta/blob/main/.github/workflows/stats-refresh.yml",
   "source_script": "https://github.com/TrueSightDAO/truesight_me_beta/blob/main/scripts/build_stats_current.py",
   "llms_orientation": "https://truesight.me/llms.txt",
@@ -8,7 +8,7 @@
     "mission": "Restore 10,000 hectares of Amazon rainforest."
   },
   "members": {
-    "generated_at": "2026-12-10T03:29:22Z",
+    "generated_at": "2026-12-10T23:18:09Z",
     "total_contributors": 500,
     "total_tdg_controlled_sum": 2490941.1,
     "governors_count": 10,
@@ -97,7 +97,7 @@
     "directory_url": "https://truesight.me/members.html"
   },
   "treasury": {
-    "generated_at": "2026-12-10T02:48:42.295Z",
+    "generated_at": "2026-12-10T22:48:37.264Z",
     "schema_version": 5,
     "trigger": "cron",
     "currency_totals": {
@@ -255,11 +255,11 @@
         }
       },
       "Agroverse 81% Cacao Chocolate Bar 50g | Oscar Cacao Nibs | Kirsten 20261027 | San Francisco - MAIN": {
-        "total_quantity": 30.0,
-        "total_value_usd": 81.27,
+        "total_quantity": 29.0,
+        "total_value_usd": 78.56,
         "item_count": 1,
         "ledger_breakdown": {
-          "Main Ledger": 30.0
+          "Main Ledger": 29.0
         }
       },
       "Agroverse 81% Cacao Chocolate Bar 50g | Vivi Cacao Nibs | Kirsten 20261025 | San Francisco - AGL13": {
@@ -568,11 +568,11 @@
         }
       },
       "Cacao Tree To Be Planted": {
-        "total_quantity": 403.0,
-        "total_value_usd": -604.5,
+        "total_quantity": 450.0,
+        "total_value_usd": -675.0,
         "item_count": 1,
         "ledger_breakdown": {
-          "Main Ledger": 403.0
+          "Main Ledger": 450.0
         }
       },
       "Canopy 4ft X 6ft with 2 years warranty": {
@@ -1001,11 +1001,11 @@
         }
       },
       "USD": {
-        "total_quantity": 7431.72,
-        "total_value_usd": 7431.72,
+        "total_quantity": 7671.58,
+        "total_value_usd": 7671.58,
         "item_count": 1,
         "ledger_breakdown": {
-          "Main Ledger": 2379.22,
+          "Main Ledger": 2619.08,
           "AGL15": 2023.06,
           "AGL6": 1369.59,
           "AGL14": 764.5,
@@ -1018,11 +1018,11 @@
         }
       },
       "USD - provisions for voting rights cash out": {
-        "total_quantity": 60.57,
-        "total_value_usd": 60.57,
+        "total_quantity": 60.71,
+        "total_value_usd": 60.71,
         "item_count": 1,
         "ledger_breakdown": {
-          "Main Ledger": 60.57
+          "Main Ledger": 60.71
         }
       },
       "USDT": {
@@ -1045,17 +1045,17 @@
   },
   "inventory": {
     "stores": {
-      "generated_at": "2026-12-09T21:07:33.000Z",
+      "generated_at": "2026-12-10T22:52:07.000Z",
       "store_count": 0,
       "line_items": 16
     },
     "partners": {
-      "generated_at": "2026-12-09T21:07:33.000Z",
+      "generated_at": "2026-12-10T22:52:07.000Z",
       "partner_count": 21
     }
   },
   "sunmint": {
-    "generated_at_utc": "2026-12-10T03:33:38Z",
+    "generated_at_utc": "2026-12-10T23:27:16Z",
     "source_script": "https://github.com/TrueSightDAO/truesight_me_beta/blob/main/scripts/build_stats_current.py",
     "schema": "sunmint_index/1",
     "north_star": {
@@ -1544,8 +1544,14 @@
     "interpretation_hint": "SunMint = the DAO's on-the-ground restoration evidence layer (trees, plots, farms) plus its media archive (MAP). Use this to answer 'how many trees have you planted?', 'how many plots / hectares?', 'which farms and where?', and 'what farm footage / videos / transcriptions exist?'. Progress toward the 10,000-hectare mission is plots.total_hectares vs 10000."
   },
   "recent_beerhall_digests": {
-    "total_entries": 137,
+    "total_entries": 138,
     "recent": [
+      {
+        "date": "2026-12-10",
+        "slug": "sale-row-blocking-dao-stack-checkout-capital-injection",
+        "filename": "beer-hall_2026-12-10T133100Z_sale-row-blocking-dao-stack-checkout-capital-injection.md",
+        "raw_url": "https://raw.githubusercontent.com/TrueSightDAO/ecosystem_change_logs/main/beer_hall/entries/beer-hall_2026-12-10T133100Z_sale-row-blocking-dao-stack-checkout-capital-injection.md"
+      },
       {
         "date": "2026-12-04",
         "slug": "sales-pipeline-unblocked-qr-fixes-cert-accessibility",
@@ -1599,12 +1605,6 @@
         "slug": "warehouse-logistics-attribution-corrected",
         "filename": "beer-hall_2026-10-19T034403Z_warehouse-logistics-attribution-corrected.md",
         "raw_url": "https://raw.githubusercontent.com/TrueSightDAO/ecosystem_change_logs/main/beer_hall/entries/beer-hall_2026-10-19T034403Z_warehouse-logistics-attribution-corrected.md"
-      },
-      {
-        "date": "2026-10-18",
-        "slug": "treasury-cache-fix-sa-access-matrix",
-        "filename": "beer-hall_2026-10-18T033301Z_treasury-cache-fix-sa-access-matrix.md",
-        "raw_url": "https://raw.githubusercontent.com/TrueSightDAO/ecosystem_change_logs/main/beer_hall/entries/beer-hall_2026-10-18T033301Z_treasury-cache-fix-sa-access-matrix.md"
       }
     ],
     "full_archive_url": "https://truesight.me/stats/beerhall_archive.json",
