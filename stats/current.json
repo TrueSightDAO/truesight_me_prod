@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-10T23:27:16Z",
+  "generated_at_utc": "2026-12-11T15:42:01Z",
   "regenerated_by": "https://github.com/TrueSightDAO/truesight_me_beta/blob/main/.github/workflows/stats-refresh.yml",
   "source_script": "https://github.com/TrueSightDAO/truesight_me_beta/blob/main/scripts/build_stats_current.py",
   "llms_orientation": "https://truesight.me/llms.txt",
@@ -8,7 +8,7 @@
     "mission": "Restore 10,000 hectares of Amazon rainforest."
   },
   "members": {
-    "generated_at": "2026-12-10T23:18:09Z",
+    "generated_at": "2026-12-11T11:19:49Z",
     "total_contributors": 500,
     "total_tdg_controlled_sum": 2490941.1,
     "governors_count": 10,
@@ -97,7 +97,7 @@
     "directory_url": "https://truesight.me/members.html"
   },
   "treasury": {
-    "generated_at": "2026-12-10T22:48:37.264Z",
+    "generated_at": "2026-12-11T14:48:40.863Z",
     "schema_version": 5,
     "trigger": "cron",
     "currency_totals": {
@@ -1001,11 +1001,11 @@
         }
       },
       "USD": {
-        "total_quantity": 7671.58,
-        "total_value_usd": 7671.58,
+        "total_quantity": 7671.4,
+        "total_value_usd": 7671.4,
         "item_count": 1,
         "ledger_breakdown": {
-          "Main Ledger": 2619.08,
+          "Main Ledger": 2618.9,
           "AGL15": 2023.06,
           "AGL6": 1369.59,
           "AGL14": 764.5,
@@ -1018,11 +1018,11 @@
         }
       },
       "USD - provisions for voting rights cash out": {
-        "total_quantity": 60.71,
-        "total_value_usd": 60.71,
+        "total_quantity": 60.9,
+        "total_value_usd": 60.9,
         "item_count": 1,
         "ledger_breakdown": {
-          "Main Ledger": 60.71
+          "Main Ledger": 60.9
         }
       },
       "USDT": {
@@ -1055,7 +1055,7 @@
     }
   },
   "sunmint": {
-    "generated_at_utc": "2026-12-10T23:27:16Z",
+    "generated_at_utc": "2026-12-11T15:42:01Z",
     "source_script": "https://github.com/TrueSightDAO/truesight_me_beta/blob/main/scripts/build_stats_current.py",
     "schema": "sunmint_index/1",
     "north_star": {
