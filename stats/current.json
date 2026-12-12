@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-11T15:42:01Z",
+  "generated_at_utc": "2026-12-12T09:53:44Z",
   "regenerated_by": "https://github.com/TrueSightDAO/truesight_me_beta/blob/main/.github/workflows/stats-refresh.yml",
   "source_script": "https://github.com/TrueSightDAO/truesight_me_beta/blob/main/scripts/build_stats_current.py",
   "llms_orientation": "https://truesight.me/llms.txt",
@@ -8,8 +8,8 @@
     "mission": "Restore 10,000 hectares of Amazon rainforest."
   },
   "members": {
-    "generated_at": "2026-12-11T11:19:49Z",
-    "total_contributors": 500,
+    "generated_at": "2026-12-12T04:51:47Z",
+    "total_contributors": 501,
     "total_tdg_controlled_sum": 2490941.1,
     "governors_count": 10,
     "governors": [
@@ -97,7 +97,7 @@
     "directory_url": "https://truesight.me/members.html"
   },
   "treasury": {
-    "generated_at": "2026-12-11T14:48:40.863Z",
+    "generated_at": "2026-12-12T08:48:40.769Z",
     "schema_version": 5,
     "trigger": "cron",
     "currency_totals": {
@@ -633,11 +633,11 @@
         }
       },
       "Ceremonial Cacao Kraft Pouch - 20250219006 | Cacao Mass | 200 grams | Paulo 2024 | Santos 018-2025 016-2025 || Ilheus - AGL8 + 047-3175-3223 - San Francisco": {
-        "total_quantity": 169.0,
-        "total_value_usd": 2342.1,
+        "total_quantity": 163.0,
+        "total_value_usd": 2258.95,
         "item_count": 1,
         "ledger_breakdown": {
-          "AGL8": 169.0
+          "AGL8": 163.0
         }
       },
       "Ceremonial Cacao Kraft Pouch - Alibaba:269035810001023771": {
@@ -1001,11 +1001,11 @@
         }
       },
       "USD": {
-        "total_quantity": 7671.4,
-        "total_value_usd": 7671.4,
+        "total_quantity": 7671.21,
+        "total_value_usd": 7671.21,
         "item_count": 1,
         "ledger_breakdown": {
-          "Main Ledger": 2618.9,
+          "Main Ledger": 2618.71,
           "AGL15": 2023.06,
           "AGL6": 1369.59,
           "AGL14": 764.5,
@@ -1018,11 +1018,11 @@
         }
       },
       "USD - provisions for voting rights cash out": {
-        "total_quantity": 60.9,
-        "total_value_usd": 60.9,
+        "total_quantity": 61.08,
+        "total_value_usd": 61.08,
         "item_count": 1,
         "ledger_breakdown": {
-          "Main Ledger": 60.9
+          "Main Ledger": 61.08
         }
       },
       "USDT": {
@@ -1045,17 +1045,17 @@
   },
   "inventory": {
     "stores": {
-      "generated_at": "2026-12-10T22:52:07.000Z",
+      "generated_at": "2026-12-12T02:28:55.098Z",
       "store_count": 0,
       "line_items": 16
     },
     "partners": {
-      "generated_at": "2026-12-10T22:52:07.000Z",
+      "generated_at": "2026-12-11T23:36:46.000Z",
       "partner_count": 21
     }
   },
   "sunmint": {
-    "generated_at_utc": "2026-12-11T15:42:01Z",
+    "generated_at_utc": "2026-12-12T09:53:44Z",
     "source_script": "https://github.com/TrueSightDAO/truesight_me_beta/blob/main/scripts/build_stats_current.py",
     "schema": "sunmint_index/1",
     "north_star": {
