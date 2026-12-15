@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-14T14:50:26Z",
+  "generated_at_utc": "2026-12-15T14:22:39Z",
   "regenerated_by": "https://github.com/TrueSightDAO/truesight_me_beta/blob/main/.github/workflows/stats-refresh.yml",
   "source_script": "https://github.com/TrueSightDAO/truesight_me_beta/blob/main/scripts/build_stats_current.py",
   "llms_orientation": "https://truesight.me/llms.txt",
@@ -8,7 +8,7 @@
     "mission": "Restore 10,000 hectares of Amazon rainforest."
   },
   "members": {
-    "generated_at": "2026-12-14T03:28:54Z",
+    "generated_at": "2026-12-15T14:14:19Z",
     "total_contributors": 501,
     "total_tdg_controlled_sum": 2490941.1,
     "governors_count": 10,
@@ -28,6 +28,14 @@
         "tdg_controlled": 66316.0,
         "contribution_count": 62,
         "profile_url": "https://truesight.me/credentials/#jacob-nelan"
+      },
+      {
+        "display_name": "Val Lapidus",
+        "slug": "val-lapidus",
+        "voting_power_pct": 2.49,
+        "tdg_controlled": 62228.0,
+        "contribution_count": 258,
+        "profile_url": "https://truesight.me/credentials/#val-lapidus"
       },
       {
         "display_name": "Matheus Reis",
@@ -84,20 +92,12 @@
         "tdg_controlled": 2322.0,
         "contribution_count": 19,
         "profile_url": "https://truesight.me/credentials/#paloma"
-      },
-      {
-        "display_name": "Claude",
-        "slug": "claude",
-        "voting_power_pct": 0.01,
-        "tdg_controlled": 303.0,
-        "contribution_count": 1,
-        "profile_url": "https://truesight.me/credentials/#claude"
       }
     ],
     "directory_url": "https://truesight.me/members.html"
   },
   "treasury": {
-    "generated_at": "2026-12-14T13:48:44.533Z",
+    "generated_at": "2026-12-15T13:48:41.533Z",
     "schema_version": 5,
     "trigger": "cron",
     "currency_totals": {
@@ -255,11 +255,11 @@
         }
       },
       "Agroverse 81% Cacao Chocolate Bar 50g | Oscar Cacao Nibs | Kirsten 20261027 | San Francisco - MAIN": {
-        "total_quantity": 28.0,
-        "total_value_usd": 75.85,
+        "total_quantity": 27.0,
+        "total_value_usd": 73.14,
         "item_count": 1,
         "ledger_breakdown": {
-          "Main Ledger": 28.0
+          "Main Ledger": 27.0
         }
       },
       "Agroverse 81% Cacao Chocolate Bar 50g | Vivi Cacao Nibs | Kirsten 20261025 | San Francisco - AGL13": {
@@ -568,11 +568,11 @@
         }
       },
       "Cacao Tree To Be Planted": {
-        "total_quantity": 452.0,
-        "total_value_usd": -678.0,
+        "total_quantity": 453.0,
+        "total_value_usd": -679.5,
         "item_count": 1,
         "ledger_breakdown": {
-          "Main Ledger": 452.0
+          "Main Ledger": 453.0
         }
       },
       "Canopy 4ft X 6ft with 2 years warranty": {
@@ -633,11 +633,11 @@
         }
       },
       "Ceremonial Cacao Kraft Pouch - 20250219006 | Cacao Mass | 200 grams | Paulo 2024 | Santos 018-2025 016-2025 || Ilheus - AGL8 + 047-3175-3223 - San Francisco": {
-        "total_quantity": 162.0,
-        "total_value_usd": 2245.09,
+        "total_quantity": 161.0,
+        "total_value_usd": 2231.23,
         "item_count": 1,
         "ledger_breakdown": {
-          "AGL8": 162.0
+          "AGL8": 161.0
         }
       },
       "Ceremonial Cacao Kraft Pouch - Alibaba:269035810001023771": {
@@ -1001,16 +1001,16 @@
         }
       },
       "USD": {
-        "total_quantity": 7774.42,
-        "total_value_usd": 7774.42,
+        "total_quantity": 7791.06,
+        "total_value_usd": 7791.06,
         "item_count": 1,
         "ledger_breakdown": {
-          "Main Ledger": 2691.91,
-          "AGL15": 2023.06,
+          "Main Ledger": 2706.72,
+          "AGL15": 1994.9,
           "AGL6": 1369.59,
           "AGL14": 764.5,
           "AGL10": 347.83,
-          "AGL8": 299.74,
+          "AGL8": 329.74,
           "AGL13": 93.6,
           "BEC": 93.12,
           "AGL16": 75.07,
@@ -1018,11 +1018,11 @@
         }
       },
       "USD - provisions for voting rights cash out": {
-        "total_quantity": 61.47,
-        "total_value_usd": 61.47,
+        "total_quantity": 61.67,
+        "total_value_usd": 61.67,
         "item_count": 1,
         "ledger_breakdown": {
-          "Main Ledger": 61.47
+          "Main Ledger": 61.67
         }
       },
       "USDT": {
@@ -1045,17 +1045,17 @@
   },
   "inventory": {
     "stores": {
-      "generated_at": "2026-12-13T21:44:08.000Z",
+      "generated_at": "2026-12-15T01:53:15.000Z",
       "store_count": 0,
       "line_items": 16
     },
     "partners": {
-      "generated_at": "2026-12-13T21:44:08.000Z",
+      "generated_at": "2026-12-15T01:53:15.000Z",
       "partner_count": 21
     }
   },
   "sunmint": {
-    "generated_at_utc": "2026-12-14T14:50:26Z",
+    "generated_at_utc": "2026-12-15T14:22:39Z",
     "source_script": "https://github.com/TrueSightDAO/truesight_me_beta/blob/main/scripts/build_stats_current.py",
     "schema": "sunmint_index/1",
     "north_star": {
@@ -1064,15 +1064,15 @@
       "progress_pct": 4.2421
     },
     "trees": {
-      "total": 565,
+      "total": 641,
       "by_status": {
-        "LINKED": 28,
-        "NEW": 537
+        "LINKED": 29,
+        "NEW": 612
       },
       "by_species": {
-        "Cacao - Forestero": 378,
+        "Cacao - Forestero": 451,
         "Cacau - Hybrid": 114,
-        "Cacao - Criolla": 54,
+        "Cacao - Criolla": 57,
         "Cumaru": 10,
         "Cacau enxertado": 4,
         "Café": 2,
@@ -1622,7 +1622,74 @@
     "interpretation_hint": "SunMint = the DAO's on-the-ground restoration evidence layer (trees, plots, farms) plus its media archive (MAP). Use this to answer 'how many trees have you planted?', 'how many plots / hectares?', 'which farms and where?', and 'what farm footage / videos / transcriptions exist?'. Progress toward the 10,000-hectare mission is plots.total_hectares vs 10000."
   },
   "recent_beerhall_digests": {
-    "error": "beerhall listing unavailable"
+    "total_entries": 138,
+    "recent": [
+      {
+        "date": "2026-12-10",
+        "slug": "sale-row-blocking-dao-stack-checkout-capital-injection",
+        "filename": "beer-hall_2026-12-10T133100Z_sale-row-blocking-dao-stack-checkout-capital-injection.md",
+        "raw_url": "https://raw.githubusercontent.com/TrueSightDAO/ecosystem_change_logs/main/beer_hall/entries/beer-hall_2026-12-10T133100Z_sale-row-blocking-dao-stack-checkout-capital-injection.md"
+      },
+      {
+        "date": "2026-12-04",
+        "slug": "sales-pipeline-unblocked-qr-fixes-cert-accessibility",
+        "filename": "beer-hall_2026-12-04T001005Z_sales-pipeline-unblocked-qr-fixes-cert-accessibility.md",
+        "raw_url": "https://raw.githubusercontent.com/TrueSightDAO/ecosystem_change_logs/main/beer_hall/entries/beer-hall_2026-12-04T001005Z_sales-pipeline-unblocked-qr-fixes-cert-accessibility.md"
+      },
+      {
+        "date": "2026-11-25",
+        "slug": "rusmin-directive-aff-speaker-profile-mission-target",
+        "filename": "beer-hall_2026-11-25T072917Z_rusmin-directive-aff-speaker-profile-mission-target.md",
+        "raw_url": "https://raw.githubusercontent.com/TrueSightDAO/ecosystem_change_logs/main/beer_hall/entries/beer-hall_2026-11-25T072917Z_rusmin-directive-aff-speaker-profile-mission-target.md"
+      },
+      {
+        "date": "2026-11-23",
+        "slug": "awb-provenance-tdg-scorer-fix-china-entry",
+        "filename": "beer-hall_2026-11-23T061830Z_awb-provenance-tdg-scorer-fix-china-entry.md",
+        "raw_url": "https://raw.githubusercontent.com/TrueSightDAO/ecosystem_change_logs/main/beer_hall/entries/beer-hall_2026-11-23T061830Z_awb-provenance-tdg-scorer-fix-china-entry.md"
+      },
+      {
+        "date": "2026-11-09",
+        "slug": "past-harvests-merchant-feed-tree-digest",
+        "filename": "beer-hall_2026-11-09T050754Z_past-harvests-merchant-feed-tree-digest.md",
+        "raw_url": "https://raw.githubusercontent.com/TrueSightDAO/ecosystem_change_logs/main/beer_hall/entries/beer-hall_2026-11-09T050754Z_past-harvests-merchant-feed-tree-digest.md"
+      },
+      {
+        "date": "2026-11-07",
+        "slug": "500g-cacao-mass-bar-live",
+        "filename": "beer-hall_2026-11-07T050354Z_500g-cacao-mass-bar-live.md",
+        "raw_url": "https://raw.githubusercontent.com/TrueSightDAO/ecosystem_change_logs/main/beer_hall/entries/beer-hall_2026-11-07T050354Z_500g-cacao-mass-bar-live.md"
+      },
+      {
+        "date": "2026-11-05",
+        "slug": "sophia-chat-client-shipped-firewall-guide",
+        "filename": "beer-hall_2026-11-05T053944Z_sophia-chat-client-shipped-firewall-guide.md",
+        "raw_url": "https://raw.githubusercontent.com/TrueSightDAO/ecosystem_change_logs/main/beer_hall/entries/beer-hall_2026-11-05T053944Z_sophia-chat-client-shipped-firewall-guide.md"
+      },
+      {
+        "date": "2026-11-03",
+        "slug": "mlte-pipeline-shipped-sales-webhook-fixed",
+        "filename": "beer-hall_2026-11-03T054614Z_mlte-pipeline-shipped-sales-webhook-fixed.md",
+        "raw_url": "https://raw.githubusercontent.com/TrueSightDAO/ecosystem_change_logs/main/beer_hall/entries/beer-hall_2026-11-03T054614Z_mlte-pipeline-shipped-sales-webhook-fixed.md"
+      },
+      {
+        "date": "2026-10-20",
+        "slug": "sea-china-follow-up-discord-identity-fix",
+        "filename": "beer-hall_2026-10-20T035402Z_sea-china-follow-up-discord-identity-fix.md",
+        "raw_url": "https://raw.githubusercontent.com/TrueSightDAO/ecosystem_change_logs/main/beer_hall/entries/beer-hall_2026-10-20T035402Z_sea-china-follow-up-discord-identity-fix.md"
+      },
+      {
+        "date": "2026-10-19",
+        "slug": "warehouse-logistics-attribution-corrected",
+        "filename": "beer-hall_2026-10-19T034403Z_warehouse-logistics-attribution-corrected.md",
+        "raw_url": "https://raw.githubusercontent.com/TrueSightDAO/ecosystem_change_logs/main/beer_hall/entries/beer-hall_2026-10-19T034403Z_warehouse-logistics-attribution-corrected.md"
+      }
+    ],
+    "full_archive_url": "https://truesight.me/stats/beerhall_archive.json",
+    "directory_url": "https://github.com/TrueSightDAO/ecosystem_change_logs/tree/main/beer_hall/entries",
+    "raw_url_pattern": "https://raw.githubusercontent.com/TrueSightDAO/ecosystem_change_logs/main/beer_hall/entries/<filename>",
+    "human_index_url": "https://truesight.me/beerhall/updates.html",
+    "interpretation_hint": "Each entry is a community digest summarizing recent shipped work. The slug encodes the headline themes; the date is when the digest was published. Fetch raw_url for the full markdown body. For digests older than the 10 most-recent shown here, fetch full_archive_url for the complete historical index."
   },
   "canonical_sources": {
     "treasury_cache": "https://raw.githubusercontent.com/TrueSightDAO/treasury-cache/main/dao_offchain_treasury.json",
