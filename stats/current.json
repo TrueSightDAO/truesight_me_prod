@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-16T08:47:41Z",
+  "generated_at_utc": "2026-12-16T21:21:53Z",
   "regenerated_by": "https://github.com/TrueSightDAO/truesight_me_beta/blob/main/.github/workflows/stats-refresh.yml",
   "source_script": "https://github.com/TrueSightDAO/truesight_me_beta/blob/main/scripts/build_stats_current.py",
   "llms_orientation": "https://truesight.me/llms.txt",
@@ -8,7 +8,7 @@
     "mission": "Restore 10,000 hectares of Amazon rainforest."
   },
   "members": {
-    "generated_at": "2026-12-16T06:55:55Z",
+    "generated_at": "2026-12-16T18:35:42Z",
     "total_contributors": 501,
     "total_tdg_controlled_sum": 2490941.1,
     "governors_count": 10,
@@ -97,9 +97,9 @@
     "directory_url": "https://truesight.me/members.html"
   },
   "treasury": {
-    "generated_at": "2026-12-16T07:48:47.180Z",
+    "generated_at": "2026-12-16T20:56:19.238Z",
     "schema_version": 5,
-    "trigger": "cron",
+    "trigger": "manual",
     "currency_totals": {
       "1 Gallon Zip Loc Bags": {
         "total_quantity": 34.0,
@@ -255,11 +255,11 @@
         }
       },
       "Agroverse 81% Cacao Chocolate Bar 50g | Oscar Cacao Nibs | Kirsten 20261027 | San Francisco - MAIN": {
-        "total_quantity": 27.0,
-        "total_value_usd": 73.14,
+        "total_quantity": 19.0,
+        "total_value_usd": 51.47,
         "item_count": 1,
         "ledger_breakdown": {
-          "Main Ledger": 27.0
+          "Main Ledger": 19.0
         }
       },
       "Agroverse 81% Cacao Chocolate Bar 50g | Vivi Cacao Nibs | Kirsten 20261025 | San Francisco - AGL13": {
@@ -568,11 +568,11 @@
         }
       },
       "Cacao Tree To Be Planted": {
-        "total_quantity": 453.0,
-        "total_value_usd": -679.5,
+        "total_quantity": 460.0,
+        "total_value_usd": -690.0,
         "item_count": 1,
         "ledger_breakdown": {
-          "Main Ledger": 453.0
+          "Main Ledger": 460.0
         }
       },
       "Canopy 4ft X 6ft with 2 years warranty": {
@@ -1001,11 +1001,11 @@
         }
       },
       "USD": {
-        "total_quantity": 7790.87,
-        "total_value_usd": 7790.87,
+        "total_quantity": 7870.87,
+        "total_value_usd": 7870.87,
         "item_count": 1,
         "ledger_breakdown": {
-          "Main Ledger": 2706.53,
+          "Main Ledger": 2786.53,
           "AGL15": 1994.9,
           "AGL6": 1369.59,
           "AGL14": 764.5,
@@ -1045,17 +1045,17 @@
   },
   "inventory": {
     "stores": {
-      "generated_at": "2026-12-16T02:24:01.000Z",
+      "generated_at": "2026-12-16T20:28:42.225Z",
       "store_count": 0,
       "line_items": 16
     },
     "partners": {
-      "generated_at": "2026-12-16T02:24:01.000Z",
+      "generated_at": "2026-12-16T17:18:34.000Z",
       "partner_count": 21
     }
   },
   "sunmint": {
-    "generated_at_utc": "2026-12-16T08:47:41Z",
+    "generated_at_utc": "2026-12-16T21:21:53Z",
     "source_script": "https://github.com/TrueSightDAO/truesight_me_beta/blob/main/scripts/build_stats_current.py",
     "schema": "sunmint_index/1",
     "north_star": {
