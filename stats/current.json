@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-17T22:26:32Z",
+  "generated_at_utc": "2026-12-18T05:51:07Z",
   "regenerated_by": "https://github.com/TrueSightDAO/truesight_me_beta/blob/main/.github/workflows/stats-refresh.yml",
   "source_script": "https://github.com/TrueSightDAO/truesight_me_beta/blob/main/scripts/build_stats_current.py",
   "llms_orientation": "https://truesight.me/llms.txt",
@@ -8,7 +8,7 @@
     "mission": "Restore 10,000 hectares of Amazon rainforest."
   },
   "members": {
-    "generated_at": "2026-12-17T20:11:52Z",
+    "generated_at": "2026-12-18T03:30:04Z",
     "total_contributors": 501,
     "total_tdg_controlled_sum": 2490941.1,
     "governors_count": 10,
@@ -97,9 +97,9 @@
     "directory_url": "https://truesight.me/members.html"
   },
   "treasury": {
-    "generated_at": "2026-12-17T22:10:42.782Z",
+    "generated_at": "2026-12-18T05:48:38.635Z",
     "schema_version": 5,
-    "trigger": "sales_update_main",
+    "trigger": "cron",
     "currency_totals": {
       "1 Gallon Zip Loc Bags": {
         "total_quantity": 34.0,
@@ -568,19 +568,19 @@
         }
       },
       "Cacao Tree Planted - Unassigned": {
-        "total_quantity": 324.0,
+        "total_quantity": 509.0,
         "total_value_usd": 0.0,
         "item_count": 1,
         "ledger_breakdown": {
-          "Main Ledger": 324.0
+          "Main Ledger": 509.0
         }
       },
       "Cacao Tree To Be Planted": {
-        "total_quantity": 448.0,
-        "total_value_usd": -672.0,
+        "total_quantity": 447.0,
+        "total_value_usd": -670.5,
         "item_count": 1,
         "ledger_breakdown": {
-          "Main Ledger": 448.0
+          "Main Ledger": 447.0
         }
       },
       "Canopy 4ft X 6ft with 2 years warranty": {
@@ -641,11 +641,11 @@
         }
       },
       "Ceremonial Cacao Kraft Pouch - 20250219006 | Cacao Mass | 200 grams | Paulo 2024 | Santos 018-2025 016-2025 || Ilheus - AGL8 + 047-3175-3223 - San Francisco": {
-        "total_quantity": 161.0,
-        "total_value_usd": 2231.23,
+        "total_quantity": 160.0,
+        "total_value_usd": 2217.37,
         "item_count": 1,
         "ledger_breakdown": {
-          "AGL8": 161.0
+          "AGL8": 160.0
         }
       },
       "Ceremonial Cacao Kraft Pouch - Alibaba:269035810001023771": {
@@ -1009,16 +1009,16 @@
         }
       },
       "USD": {
-        "total_quantity": 7874.27,
-        "total_value_usd": 7874.27,
+        "total_quantity": 7932.75,
+        "total_value_usd": 7932.75,
         "item_count": 1,
         "ledger_breakdown": {
-          "Main Ledger": 2701.47,
+          "Main Ledger": 2731.27,
           "AGL15": 1994.9,
           "AGL6": 1369.59,
           "AGL14": 764.5,
+          "AGL8": 358.42,
           "AGL10": 347.83,
-          "AGL8": 329.74,
           "AGL13": 182.06,
           "BEC": 93.12,
           "AGL16": 75.07,
@@ -1026,11 +1026,11 @@
         }
       },
       "USD - provisions for voting rights cash out": {
-        "total_quantity": 62.05,
-        "total_value_usd": 62.05,
+        "total_quantity": 62.26,
+        "total_value_usd": 62.26,
         "item_count": 1,
         "ledger_breakdown": {
-          "Main Ledger": 62.05
+          "Main Ledger": 62.26
         }
       },
       "USDT": {
@@ -1053,7 +1053,7 @@
   },
   "inventory": {
     "stores": {
-      "generated_at": "2026-12-17T13:12:25.000Z",
+      "generated_at": "2026-12-18T00:29:00.375Z",
       "store_count": 0,
       "line_items": 16
     },
@@ -1063,7 +1063,7 @@
     }
   },
   "sunmint": {
-    "generated_at_utc": "2026-12-17T22:26:32Z",
+    "generated_at_utc": "2026-12-18T05:51:07Z",
     "source_script": "https://github.com/TrueSightDAO/truesight_me_beta/blob/main/scripts/build_stats_current.py",
     "schema": "sunmint_index/1",
     "north_star": {
