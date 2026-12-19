@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-19T12:42:49Z",
+  "generated_at_utc": "2026-12-19T21:38:58Z",
   "regenerated_by": "https://github.com/TrueSightDAO/truesight_me_beta/blob/main/.github/workflows/stats-refresh.yml",
   "source_script": "https://github.com/TrueSightDAO/truesight_me_beta/blob/main/scripts/build_stats_current.py",
   "llms_orientation": "https://truesight.me/llms.txt",
@@ -8,7 +8,7 @@
     "mission": "Restore 10,000 hectares of Amazon rainforest."
   },
   "members": {
-    "generated_at": "2026-12-19T07:18:01Z",
+    "generated_at": "2026-12-19T20:56:57Z",
     "total_contributors": 501,
     "total_tdg_controlled_sum": 2490941.1,
     "governors_count": 10,
@@ -97,7 +97,7 @@
     "directory_url": "https://truesight.me/members.html"
   },
   "treasury": {
-    "generated_at": "2026-12-19T11:48:37.689Z",
+    "generated_at": "2026-12-19T20:48:41.420Z",
     "schema_version": 5,
     "trigger": "cron",
     "currency_totals": {
@@ -633,11 +633,11 @@
         }
       },
       "Ceremonial Cacao Kraft Pouch - 20250219006 | Cacao Mass | 200 grams | Paulo 2024 | Santos 018-2025 016-2025 || Ilheus - AGL8 + 047-3175-3223 - San Francisco": {
-        "total_quantity": 158.0,
-        "total_value_usd": 2189.65,
+        "total_quantity": 157.0,
+        "total_value_usd": 2175.8,
         "item_count": 1,
         "ledger_breakdown": {
-          "AGL8": 158.0
+          "AGL8": 157.0
         }
       },
       "Ceremonial Cacao Kraft Pouch - Alibaba:269035810001023771": {
@@ -1001,15 +1001,15 @@
         }
       },
       "USD": {
-        "total_quantity": 8068.91,
-        "total_value_usd": 8068.91,
+        "total_quantity": 7684.72,
+        "total_value_usd": 7684.72,
         "item_count": 1,
         "ledger_breakdown": {
           "Main Ledger": 2627.43,
-          "AGL15": 1994.9,
+          "AGL15": 1580.71,
           "AGL6": 1369.59,
           "AGL14": 764.5,
-          "AGL8": 418.42,
+          "AGL8": 448.42,
           "AGL13": 362.06,
           "AGL10": 347.83,
           "BEC": 93.12,
@@ -1045,7 +1045,7 @@
   },
   "inventory": {
     "stores": {
-      "generated_at": "2026-12-19T12:16:30.000Z",
+      "generated_at": "2026-12-19T19:28:39.211Z",
       "store_count": 0,
       "line_items": 16
     },
@@ -1055,7 +1055,7 @@
     }
   },
   "sunmint": {
-    "generated_at_utc": "2026-12-19T12:42:49Z",
+    "generated_at_utc": "2026-12-19T21:38:58Z",
     "source_script": "https://github.com/TrueSightDAO/truesight_me_beta/blob/main/scripts/build_stats_current.py",
     "schema": "sunmint_index/1",
     "north_star": {
