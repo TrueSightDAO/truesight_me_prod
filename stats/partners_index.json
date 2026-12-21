@@ -1,27 +1,27 @@
 {
-  "generated_at_utc": "2026-12-21T06:12:58Z",
+  "generated_at_utc": "2026-12-21T16:06:01Z",
   "source": "https://raw.githubusercontent.com/TrueSightDAO/agroverse-inventory/main/partners-inventory.json",
   "interpretation_hint": "Active Agroverse partner storage points. Each entry: partner slug, active SKU count, total inventory units across SKUs, and the top-3 products by stock. Use this for 'which partners are currently carrying inventory?' / 'who has the most stock?' / 'where can someone buy product X?'. The full per-item detail (price, GTIN, image, farm of origin, shipment ID) is at the source URL above. Partner location / region is NOT carried here — for region grouping you'd need the Agroverse Partners sheet, which requires authenticated access.",
-  "total_active_partners": 21,
+  "total_active_partners": 23,
   "partners": [
     {
       "slug": "kikis-cocoa",
       "active_sku_count": 6,
-      "total_inventory_units": 285,
+      "total_inventory_units": 255,
       "top_products": [
-        {
-          "product_id": "ceremonial-cacao-paulo-s-la-do-sitio-farm-200g",
-          "product_name": "Ceremonial Cacao – La do Sitio Farm, Pará Brazil, 2024 (200g)",
-          "inventory": 130,
-          "shipment": "AGL8",
-          "farm": "Paulo"
-        },
         {
           "product_id": "8-ounce-organic-cacao-nibs",
           "product_name": "Amazon Rainforest Regenerative 8 Ounce Organic Cacao Nibs",
           "inventory": 111,
           "shipment": "AGL4",
           "farm": "Oscar"
+        },
+        {
+          "product_id": "ceremonial-cacao-paulo-s-la-do-sitio-farm-200g",
+          "product_name": "Ceremonial Cacao – La do Sitio Farm, Pará Brazil, 2024 (200g)",
+          "inventory": 100,
+          "shipment": "AGL8",
+          "farm": "Paulo"
         },
         {
           "product_id": "cacao-mass-bar-500g-ilheus-2024",
@@ -68,6 +68,27 @@
       ]
     },
     {
+      "slug": "the-enchanted-forest-boutique",
+      "active_sku_count": 2,
+      "total_inventory_units": 14,
+      "top_products": [
+        {
+          "product_id": "ceremonial-cacao-paulo-s-la-do-sitio-farm-200g",
+          "product_name": "Ceremonial Cacao – La do Sitio Farm, Pará Brazil, 2024 (200g)",
+          "inventory": 10,
+          "shipment": "AGL8",
+          "farm": "Paulo"
+        },
+        {
+          "product_id": "oscar-bahia-ceremonial-cacao-200g",
+          "product_name": "Ceremonial Cacao – Oscar",
+          "inventory": 4,
+          "shipment": "AGL4",
+          "farm": "Oscar"
+        }
+      ]
+    },
+    {
       "slug": "love-wisdom-power",
       "active_sku_count": 2,
       "total_inventory_units": 10,
@@ -103,16 +124,30 @@
       ]
     },
     {
-      "slug": "the-enchanted-forest-boutique",
+      "slug": "sacred-earth-farms",
       "active_sku_count": 1,
       "total_inventory_units": 10,
       "top_products": [
         {
-          "product_id": "oscar-bahia-ceremonial-cacao-200g",
-          "product_name": "Ceremonial Cacao – Oscar",
+          "product_id": "ceremonial-cacao-paulo-s-la-do-sitio-farm-200g",
+          "product_name": "Ceremonial Cacao – La do Sitio Farm, Pará Brazil, 2024 (200g)",
           "inventory": 10,
-          "shipment": "AGL4",
-          "farm": "Oscar"
+          "shipment": "AGL8",
+          "farm": "Paulo"
+        }
+      ]
+    },
+    {
+      "slug": "secrets-of-garden-slo",
+      "active_sku_count": 1,
+      "total_inventory_units": 10,
+      "top_products": [
+        {
+          "product_id": "ceremonial-cacao-paulo-s-la-do-sitio-farm-200g",
+          "product_name": "Ceremonial Cacao – La do Sitio Farm, Pará Brazil, 2024 (200g)",
+          "inventory": 10,
+          "shipment": "AGL8",
+          "farm": "Paulo"
         }
       ]
     },
