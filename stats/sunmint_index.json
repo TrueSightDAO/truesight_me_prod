@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-20T21:54:01Z",
+  "generated_at_utc": "2026-12-21T06:12:54Z",
   "source_script": "https://github.com/TrueSightDAO/truesight_me_beta/blob/main/scripts/build_stats_current.py",
   "schema": "sunmint_index/1",
   "north_star": {
@@ -8,15 +8,15 @@
     "progress_pct": 4.2421
   },
   "trees": {
-    "total": 644,
+    "total": 776,
     "by_status": {
-      "LINKED": 47,
-      "NEW": 597
+      "LINKED": 49,
+      "NEW": 727
     },
     "by_species": {
-      "Cacao - Forestero": 451,
+      "Cacao - Forestero": 582,
       "Cacau - Hybrid": 114,
-      "Cacao - Criolla": 60,
+      "Cacao - Criolla": 61,
       "Cumaru": 10,
       "Cacau enxertado": 4,
       "Café": 2,
