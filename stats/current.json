@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-22T14:32:52Z",
+  "generated_at_utc": "2026-12-22T23:30:21Z",
   "regenerated_by": "https://github.com/TrueSightDAO/truesight_me_beta/blob/main/.github/workflows/stats-refresh.yml",
   "source_script": "https://github.com/TrueSightDAO/truesight_me_beta/blob/main/scripts/build_stats_current.py",
   "llms_orientation": "https://truesight.me/llms.txt",
@@ -8,7 +8,7 @@
     "mission": "Restore 10,000 hectares of Amazon rainforest."
   },
   "members": {
-    "generated_at": "2026-12-22T10:59:56Z",
+    "generated_at": "2026-12-22T21:02:11Z",
     "total_contributors": 502,
     "total_tdg_controlled_sum": 2599041.94,
     "governors_count": 10,
@@ -97,7 +97,7 @@
     "directory_url": "https://truesight.me/members.html"
   },
   "treasury": {
-    "generated_at": "2026-12-22T13:48:37.306Z",
+    "generated_at": "2026-12-22T22:48:36.982Z",
     "schema_version": 5,
     "trigger": "cron",
     "currency_totals": {
@@ -552,11 +552,11 @@
         }
       },
       "Cacao Tree To Be Planted": {
-        "total_quantity": 476.0,
-        "total_value_usd": -714.0,
+        "total_quantity": 475.0,
+        "total_value_usd": -712.5,
         "item_count": 1,
         "ledger_breakdown": {
-          "Main Ledger": 476.0
+          "Main Ledger": 475.0
         }
       },
       "Canopy 4ft X 6ft with 2 years warranty": {
@@ -617,11 +617,11 @@
         }
       },
       "Ceremonial Cacao Kraft Pouch - 20250219006 | Cacao Mass | 200 grams | Paulo 2024 | Santos 018-2025 016-2025 || Ilheus - AGL8 + 047-3175-3223 - San Francisco": {
-        "total_quantity": 157.0,
-        "total_value_usd": 2175.8,
+        "total_quantity": 156.0,
+        "total_value_usd": 2161.94,
         "item_count": 1,
         "ledger_breakdown": {
-          "AGL8": 157.0
+          "AGL8": 156.0
         }
       },
       "Ceremonial Cacao Kraft Pouch - Alibaba:269035810001023771": {
@@ -985,15 +985,15 @@
         }
       },
       "USD": {
-        "total_quantity": 7776.72,
-        "total_value_usd": 7776.72,
+        "total_quantity": 7816.72,
+        "total_value_usd": 7816.72,
         "item_count": 1,
         "ledger_breakdown": {
-          "Main Ledger": 2717.8,
+          "Main Ledger": 2727.8,
           "AGL15": 1579.71,
           "AGL6": 1369.59,
           "AGL14": 764.5,
-          "AGL8": 421.05,
+          "AGL8": 451.05,
           "AGL13": 392.06,
           "AGL10": 347.83,
           "BEC": 93.12,
@@ -1029,7 +1029,7 @@
   },
   "inventory": {
     "stores": {
-      "generated_at": "2026-12-22T14:08:12.000Z",
+      "generated_at": "2026-12-22T21:28:38.550Z",
       "store_count": 0,
       "line_items": 16
     },
@@ -1039,7 +1039,7 @@
     }
   },
   "sunmint": {
-    "generated_at_utc": "2026-12-22T14:32:52Z",
+    "generated_at_utc": "2026-12-22T23:30:21Z",
     "source_script": "https://github.com/TrueSightDAO/truesight_me_beta/blob/main/scripts/build_stats_current.py",
     "schema": "sunmint_index/1",
     "north_star": {
