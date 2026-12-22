@@ -1,9 +1,15 @@
 {
-  "generated_at_utc": "2026-12-22T00:58:26Z",
+  "generated_at_utc": "2026-12-22T14:32:53Z",
   "source": "https://api.github.com/repos/TrueSightDAO/ecosystem_change_logs/contents/beer_hall/entries?ref=main",
   "interpretation_hint": "Every Beer Hall digest ever published, sorted newest-first. Each entry: date, slug, filename, raw_url. Use the slug as a quick topic hint; fetch raw_url for the full markdown body. For headline numbers + the 10 most-recent entries, fetch https://truesight.me/stats/current.json instead.",
-  "total_entries": 139,
+  "total_entries": 140,
   "entries": [
+    {
+      "date": "2026-12-22",
+      "slug": "farms-trees-map-my-trees-guardian",
+      "filename": "beer-hall_2026-12-22T055313Z_farms-trees-map-my-trees-guardian.md",
+      "raw_url": "https://raw.githubusercontent.com/TrueSightDAO/ecosystem_change_logs/main/beer_hall/entries/beer-hall_2026-12-22T055313Z_farms-trees-map-my-trees-guardian.md"
+    },
     {
       "date": "2026-12-20",
       "slug": "whitepaper-dec-2026-refresh-cfr-settlement-sunmint-gate",
