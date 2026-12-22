@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-21T16:05:59Z",
+  "generated_at_utc": "2026-12-22T00:58:26Z",
   "regenerated_by": "https://github.com/TrueSightDAO/truesight_me_beta/blob/main/.github/workflows/stats-refresh.yml",
   "source_script": "https://github.com/TrueSightDAO/truesight_me_beta/blob/main/scripts/build_stats_current.py",
   "llms_orientation": "https://truesight.me/llms.txt",
@@ -8,7 +8,7 @@
     "mission": "Restore 10,000 hectares of Amazon rainforest."
   },
   "members": {
-    "generated_at": "2026-12-21T16:01:10Z",
+    "generated_at": "2026-12-21T20:38:09Z",
     "total_contributors": 501,
     "total_tdg_controlled_sum": 2490941.1,
     "governors_count": 10,
@@ -97,7 +97,7 @@
     "directory_url": "https://truesight.me/members.html"
   },
   "treasury": {
-    "generated_at": "2026-12-21T15:48:37.302Z",
+    "generated_at": "2026-12-22T00:48:41.118Z",
     "schema_version": 5,
     "trigger": "cron",
     "currency_totals": {
@@ -198,11 +198,11 @@
         }
       },
       "81% Dark Chocolate Bar 50g | Cacao Almonds KG - Organic (Fazenda São Jorge) | Gary Teh 20260710 | San Francisco": {
-        "total_quantity": 12.0,
-        "total_value_usd": 67.49,
+        "total_quantity": 10.0,
+        "total_value_usd": 56.24,
         "item_count": 1,
         "ledger_breakdown": {
-          "Main Ledger": 12.0
+          "Main Ledger": 10.0
         }
       },
       "AGL13 equity holdings": {
@@ -246,36 +246,12 @@
           "AGL13": 2.5
         }
       },
-      "Agroverse 81% Cacao Chocolate Bar 50g": {
-        "total_quantity": 14.0,
-        "total_value_usd": 0.0,
-        "item_count": 1,
-        "ledger_breakdown": {
-          "Main Ledger": 14.0
-        }
-      },
-      "Agroverse 81% Cacao Chocolate Bar 50g | 8 Ounce Nibs CP340992735BR | Kirsten 20260620 | San Francisco - AGL4": {
-        "total_quantity": 3.0,
-        "total_value_usd": 8.71,
-        "item_count": 1,
-        "ledger_breakdown": {
-          "Main Ledger": 3.0
-        }
-      },
-      "Agroverse 81% Cacao Chocolate Bar 50g | Oscar Cacao Nibs | Kirsten 20261027 | San Francisco - MAIN": {
-        "total_quantity": 5.0,
-        "total_value_usd": 13.55,
-        "item_count": 1,
-        "ledger_breakdown": {
-          "Main Ledger": 5.0
-        }
-      },
       "Agroverse 81% Cacao Chocolate Bar 50g | Vivi Cacao Nibs | Kirsten 20261025 | San Francisco - AGL13": {
-        "total_quantity": 4.0,
-        "total_value_usd": 7.95,
+        "total_quantity": 6.0,
+        "total_value_usd": 11.92,
         "item_count": 1,
         "ledger_breakdown": {
-          "AGL13": 4.0
+          "AGL13": 6.0
         }
       },
       "Agroverse 81% Cacao Chocolate Block (Kilograms) #1 | Oscar Cacao Nibs | Kirsten 20261114 | San Francisco - MAIN": {
@@ -576,11 +552,11 @@
         }
       },
       "Cacao Tree To Be Planted": {
-        "total_quantity": 464.0,
-        "total_value_usd": -696.0,
+        "total_quantity": 476.0,
+        "total_value_usd": -714.0,
         "item_count": 1,
         "ledger_breakdown": {
-          "Main Ledger": 464.0
+          "Main Ledger": 476.0
         }
       },
       "Canopy 4ft X 6ft with 2 years warranty": {
@@ -1009,11 +985,11 @@
         }
       },
       "USD": {
-        "total_quantity": 7635.3,
-        "total_value_usd": 7635.3,
+        "total_quantity": 7776.9,
+        "total_value_usd": 7776.9,
         "item_count": 1,
         "ledger_breakdown": {
-          "Main Ledger": 2576.38,
+          "Main Ledger": 2717.98,
           "AGL15": 1579.71,
           "AGL6": 1369.59,
           "AGL14": 764.5,
@@ -1053,17 +1029,17 @@
   },
   "inventory": {
     "stores": {
-      "generated_at": "2026-12-21T15:30:54.000Z",
+      "generated_at": "2026-12-21T22:31:03.000Z",
       "store_count": 0,
       "line_items": 16
     },
     "partners": {
-      "generated_at": "2026-12-21T15:30:54.000Z",
+      "generated_at": "2026-12-21T22:31:03.000Z",
       "partner_count": 23
     }
   },
   "sunmint": {
-    "generated_at_utc": "2026-12-21T16:05:59Z",
+    "generated_at_utc": "2026-12-22T00:58:26Z",
     "source_script": "https://github.com/TrueSightDAO/truesight_me_beta/blob/main/scripts/build_stats_current.py",
     "schema": "sunmint_index/1",
     "north_star": {
