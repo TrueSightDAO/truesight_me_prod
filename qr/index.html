@@ -319,13 +319,25 @@
         function renderLineageTree(lineage) {
           var coords = (lineage.latitude && lineage.longitude)
             ? lineage.latitude + ', ' + lineage.longitude : '';
+          // lineage.farm/state is where the bag's CACAO was grown; the tree is
+          // usually planted elsewhere (lineage.planting_site, from the SunMint
+          // plot registry). Label the two separately so the map under the
+          // cells never contradicts the farm above it (Kirsten, 2026-12-23).
+          var site = lineage.planting_site || null;
+          var cacaoFrom = [lineage.farm, lineage.state, lineage.country].filter(Boolean).join(', ');
+          // location_text is often just a link to the QR image file, not a place.
+          var locationText = /^https?:\/\//i.test(String(lineage.location_text || '')) ? '' : lineage.location_text;
           var html = '<div class="qr-lineage-grid">' +
-            renderCell('Farm', lineage.farm) +
-            renderCell('State', lineage.state) +
-            renderCell('Country', lineage.country) +
+            (site && site.farm
+              ? renderCell('Tree planted at', site.farm) +
+                renderCell('Region', [site.region, 'Brazil'].filter(Boolean).join(', ')) +
+                renderCell('Cacao from', cacaoFrom)
+              : renderCell('Farm', lineage.farm) +
+                renderCell('State', lineage.state) +
+                renderCell('Country', lineage.country)) +
             renderCell('Planted on', lineage.planted_at) +
             renderCell('Coordinates', coords) +
-            renderCell('Location', lineage.location_text) +
+            (locationText ? renderCell('Location', locationText) : '') +
           '</div>';
           var media = '';
           if (lineage.planting_video_url) {
@@ -498,7 +510,7 @@
           if (fUrl) {
             relatedHtml +=
               '<a class="qr-related-link" href="' + escapeHtml(fUrl) + '" target="_blank" rel="noopener">' +
-                '<span class="label">Farm profile</span>' +
+                '<span class="label">' + (lineage.planting_site ? 'Cacao farm profile' : 'Farm profile') + '</span>' +
                 '<span class="value">' + escapeHtml(lineage.farm) +
                   (lineage.state ? ', ' + escapeHtml(lineage.state) : '') +
                   ' <span class="arrow">↗</span></span>' +
