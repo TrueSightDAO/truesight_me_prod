@@ -115,6 +115,14 @@
   .satmeta { font-size: 11px; color: var(--muted); margin-top: 4px; }
   .sathint { font-size: 11px; color: #8a7f72; margin-top: 4px; }
 
+  /* Archive pictures: dated Esri Wayback captures, oldest first, plot outline on top */
+  .wbgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .wbcard { margin: 0; cursor: zoom-in; }
+  .wbcard.big { grid-column: 1 / -1; cursor: zoom-out; }
+  .wbcard svg { display: block; width: 100%; height: auto; aspect-ratio: 1/1; border: 1px solid var(--line); border-radius: 6px; background: #f3efe8; }
+  .wbcard figcaption { font-size: 11px; color: #4a443d; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .wbcard figcaption .wbres { color: var(--muted); }
+
   #status { position: absolute; left: 12px; top: 12px; z-index: 500; background: rgba(255,255,255,.94); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font-size: 12px; color: var(--muted); box-shadow: 0 1px 4px rgba(0,0,0,.08); }
   #status.err { color: #b00020; border-color: #f2c3c8; background: #fff5f6; }
 
@@ -201,6 +209,9 @@
     'https://raw.githubusercontent.com/TrueSightDAO/sunmint/main/satellite/manifest.json?cb=' + Date.now(),
     'https://cdn.jsdelivr.net/gh/TrueSightDAO/sunmint@main/satellite/manifest.json'
   ];
+  // Archive pictures (Esri World Imagery Wayback), built by scripts/build_wayback_index.py.
+  var WAYBACK_URLS = ['/sunmint/plots/wayback.json'];
+  var WAYBACK_TILE = 'https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/';
   var SAT_LOCAL_BASE = 'https://raw.githubusercontent.com/TrueSightDAO/sunmint/main/satellite/';
   var SATELLITE_BASEMAP = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
   var CARTO_LIGHT = 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';
@@ -305,9 +316,7 @@
   var galleryByFarm = {};  // {farm_id: {hero:[tile], gallery:[tile]}} from farm_media_manifests/galleries/*.json
   var galleryTried = {};   // farm_id -> true once we've attempted the fetch (avoid repeated 404s)
   var satelliteByPlot = null;  // plot_id -> [scene,...] from satellite/manifest.json 'plots' key | null until loaded
-  var satelliteClip = null;    // plot_id -> clip_bounds ([[s,w],[n,e]]) shared per-plot view (PR10/PR11)
-  var satOverlay = null;       // L.ImageOverlay currently shown on the map (PR11) | null
-  var satOverlayPlot = null;   // plot_id the on-map overlay belongs to (PR11)
+  var waybackByPlot = null;    // plot_id -> {bbox, ring, captures[]} from wayback.json | null until loaded
   // Faceted filters. Each facet key holds an active value (or null = All). `only` holds the
   // data-quality restrictors (§5: unclassified / no media / no farm).
   var filters = { farm_id: null, plot_type: null, status: null, boundary_authority: null };
@@ -335,12 +344,6 @@
 
   function init() {
     map = L.map('map', { maxZoom: 19 }).setView(PILOT_CENTER, 11);
-    // PR11: a dedicated pane for the per-plot Sentinel-2 clip overlay. zIndex 350
-    // sits ABOVE the basemap (tilePane 200) but BELOW plot outlines (overlayPane
-    // 400) and tree markers (markerPane 600) -- so the terrain changes UNDERNEATH
-    // the plot + tree vectors, which is the governor's approved UX.
-    map.createPane('satclipPane');
-    map.getPane('satclipPane').style.zIndex = 350;
     var sat = L.tileLayer(SATELLITE_BASEMAP, {
       attribution: '&copy; Esri, Maxar, Earthstar Geographics',
       maxNativeZoom: 17, maxZoom: 19
@@ -388,21 +391,23 @@
     return fetchJsonChain(SATELLITE_URLS, 0).then(function (j) {
       var plots = (j && j.plots) || {};
       satelliteByPlot = {};
-      satelliteClip = {};
       Object.keys(plots).forEach(function (id) {
         var v = plots[id] || {};
         var scenes = (v.scenes || []).slice();
         if (scenes.length) satelliteByPlot[id] = scenes;
-        // PR11: the per-plot clip_bounds is what lets the SAME imagery be placed
-        // geographically on the map. It is a shared per-plot view (one rect for
-        // every scene of the plot), so dragging the slider changes the IMAGE only
-        // -- the overlay never drifts.
-        var cb = v.clip_bounds;
-        if (cb && cb.length >= 2) satelliteClip[id] = cb;
       });
       // If a plot is already open, re-render so the stepper appears (same pattern as ensureGallery).
       if (selectedId && layers[selectedId]) renderDetail(selectedId, layers[selectedId].props);
     }).catch(function () { satelliteByPlot = {}; });
+  }
+
+  function fetchWayback() {
+    // Non-fatal and not on the critical path: archive pictures are an enhancement.
+    return fetchJsonChain(WAYBACK_URLS, 0).then(function (j) {
+      waybackByPlot = (j && j.plots) || {};
+    }).catch(function () { waybackByPlot = {}; }).then(function () {
+      if (selectedId && layers[selectedId]) renderDetail(selectedId, layers[selectedId].props);
+    });
   }
 
   function fetchTrees() {
@@ -446,6 +451,7 @@
   }
 
   function fetchPlots() {
+    fetchWayback();
     fetchMediaIndex().then(function () { return fetchTrees(); }).then(function () { return fetchSatellite(); }).then(function () { return fetchJsonChain(PLOTS_URLS, 0); }).then(renderPlots).catch(function (err) {
       setStatus('Could not load plots/index.geojson — ' + (err && err.message ? err.message : 'network error'), true);
       var sub = $('left-sub'); if (sub) sub.textContent = 'Failed to load';
@@ -622,7 +628,6 @@
     });
     // if the selected plot just got filtered out, clear the detail panel
     if (selectedId && layers[selectedId] && !isVisible(layers[selectedId].props)) {
-      clearSatOverlay();   // PR11: don't leave a hidden plot's terrain on the map
       selectedId = null;
       var d = $('detail');
       if (d) d.innerHTML = '<div class="empty">Pick a plot from the list or click a boundary on the map.</div>';
@@ -1056,16 +1061,6 @@
     return (sc && sc.asset_url) || '';
   }
 
-  // PR11: place the per-plot Sentinel-2 history ON the map, under the plot/tree
-  // layers, and let the existing slider drive it. Only real 10m clips (sc.clip)
-  // with a known clip_bounds are placed -- a legacy whole-tile preview has no
-  // per-plot extent, so we never guess a location for it.
-  function plotClipBounds(id) {
-    var cb = satelliteClip && satelliteClip[id];
-    if (!cb || cb.length < 2) return null;
-    try { return L.latLngBounds(cb); } catch (e) { return null; }
-  }
-
   // PR11b: which scene should the panel/slider open on? The newest scene whose
   // imagery can actually be placed on the map (a real 10m clip with a file), so a
   // plot whose most-recent frame is still a legacy whole-tile preview doesn't look
@@ -1076,29 +1071,6 @@
       if (s && s.clip && s.file) return i;
     }
     return Math.max(0, scenes.length - 1);
-  }
-
-  function clearSatOverlay() {
-    if (satOverlay) { try { map.removeLayer(satOverlay); } catch (e) { /* keep */ } }
-    satOverlay = null; satOverlayPlot = null;
-  }
-
-  function setSatOverlay(id, sc) {
-    var bounds = plotClipBounds(id);
-    var placeable = !!(bounds && sc && sc.clip && sc.file);
-    if (!placeable) { clearSatOverlay(); return false; }
-    var url = satImgUrl(id, sc);
-    if (satOverlay && satOverlayPlot === id) {
-      satOverlay.setUrl(url);   // same plot, new date: swap the image in place
-    } else {
-      clearSatOverlay();
-      satOverlay = L.imageOverlay(url, bounds, {
-        pane: 'satclipPane', opacity: 0.95, interactive: false, attribution: 'Sentinel-2'
-      });
-      satOverlay.addTo(map);
-      satOverlayPlot = id;
-    }
-    return true;
   }
 
   // PR8b: a genuine change-over-time control -- prev/next + a slider that SWAPS the displayed
@@ -1132,8 +1104,6 @@
     badge.appendChild(bdate); badge.appendChild(bcloud);
     frame.appendChild(img); frame.appendChild(badge);
     wrap.appendChild(frame);
-    var hint = document.createElement('div'); hint.className = 'sathint';
-    hint.style.display = 'none'; wrap.appendChild(hint);
 
     var ctl = document.createElement('div'); ctl.className = 'satctl';
     var prev = document.createElement('button'); prev.type = 'button'; prev.textContent = '\u25c0'; prev.title = 'Earlier scene';
@@ -1149,6 +1119,12 @@
     meta.textContent = scenes.length + ' scene' + (scenes.length === 1 ? '' : 's') +
       ' \u00b7 ' + String(scenes[0].date || '').slice(0, 10) + ' \u2192 ' + String(scenes[scenes.length - 1].date || '').slice(0, 10);
     wrap.appendChild(meta);
+    // Sentinel-2 sees in 10 m squares, so a small plot is only a few pixels wide.
+    // Gary 2026-12-25: keep it in this panel only (it no longer covers the sharper
+    // basemap) and say plainly what it is.
+    var res = document.createElement('div'); res.className = 'sathint';
+    res.textContent = 'Sentinel-2, 10 m per pixel: shows canopy change over time, not individual trees.';
+    wrap.appendChild(res);
 
     function show(i) {
       idx = Math.max(0, Math.min(scenes.length - 1, i));
@@ -1165,13 +1141,6 @@
         }
       };
       img.src = satImgUrl(id, sc);
-      // PR11: the slider also drives the on-map overlay for this scene.
-      var overlaid = setSatOverlay(id, sc);
-      if (overlaid) { hint.style.display = 'none'; }
-      else {
-        hint.textContent = 'Map overlay unavailable for this frame (legacy imagery, shown in the panel only).';
-        hint.style.display = '';
-      }
       bdate.textContent = String(sc.date || '').slice(0, 10);
       bcloud.textContent = (sc.cloud_cover != null ? ('cloud ' + Number(sc.cloud_cover).toFixed(1) + '%') : '');
       dateEl.textContent = String(sc.date || '').slice(0, 10);
@@ -1185,6 +1154,116 @@
     show(idx);
 
     sec.appendChild(wrap);
+    return sec;
+  }
+
+  // Archive pictures: every dated Esri Wayback capture of this plot, oldest first.
+  // Each picture is drawn from public Wayback tiles as an SVG (tiles as <image>, the
+  // plot boundary as a <polygon>), so it scales to the card with no canvas or CORS.
+  var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function monthYear(d) {
+    var m = /^(\d{4})-(\d{2})/.exec(String(d || ''));
+    return m ? (MONTHS[parseInt(m[2], 10) - 1] + ' ' + m[1]) : String(d || '');
+  }
+  function wbX(lng, z) { return (lng + 180) / 360 * 256 * Math.pow(2, z); }
+  function wbY(lat, z) {
+    var r = lat * Math.PI / 180;
+    return (1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * 256 * Math.pow(2, z);
+  }
+  function wbView(rec) {
+    // Square view around the plot with some surroundings. The index (build_wayback_index.py)
+    // picked the zoom and dated each picture AT that zoom -- Esri shows different source
+    // pictures at different zooms -- so always draw at rec.z. The fallback mirrors
+    // view_zoom() in that script.
+    var b = rec.bbox, MINSPAN = 0.0016, z = rec.z;
+    var cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2;
+    var half = Math.max(b[2] - b[0], b[3] - b[1], MINSPAN) * 0.75;
+    if (!z) {
+      for (z = 17; z > 12; z--) {
+        if (wbX(cx + half, z) - wbX(cx - half, z) <= 768) break;
+      }
+    }
+    var x0 = wbX(cx - half, z), x1 = wbX(cx + half, z);
+    var yc = wbY(cy, z), side = x1 - x0;
+    return { z: z, x0: x0, y0: yc - side / 2, side: side };
+  }
+  function wbSvg(rec, cap, v) {
+    var NS = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', [v.x0, v.y0, v.side, v.side].map(function (n) { return n.toFixed(1); }).join(' '));
+    svg.setAttribute('role', 'img');
+    var t0x = Math.floor(v.x0 / 256), t1x = Math.floor((v.x0 + v.side) / 256);
+    var t0y = Math.floor(v.y0 / 256), t1y = Math.floor((v.y0 + v.side) / 256);
+    for (var tx = t0x; tx <= t1x; tx++) {
+      for (var ty = t0y; ty <= t1y; ty++) {
+        var im = document.createElementNS(NS, 'image');
+        im.setAttribute('href', WAYBACK_TILE + cap.release + '/' + v.z + '/' + ty + '/' + tx);
+        im.setAttribute('x', tx * 256); im.setAttribute('y', ty * 256);
+        im.setAttribute('width', 257); im.setAttribute('height', 257);  // 1px overlap hides seams
+        svg.appendChild(im);
+      }
+    }
+    if (rec.ring && rec.ring.length > 2) {
+      var pg = document.createElementNS(NS, 'polygon');
+      pg.setAttribute('points', rec.ring.map(function (c) {
+        return wbX(c[0], v.z).toFixed(1) + ',' + wbY(c[1], v.z).toFixed(1);
+      }).join(' '));
+      pg.setAttribute('fill', 'none'); pg.setAttribute('stroke', '#ffd54f');
+      pg.setAttribute('stroke-width', (v.side / 160).toFixed(2));
+      pg.setAttribute('stroke-linejoin', 'round');
+      svg.appendChild(pg);
+    }
+    return svg;
+  }
+  function renderWayback(props) {
+    var id = props && (props.plot_id || props.id);
+    var sec = document.createElement('div'); sec.className = 'dsec';
+    var h = document.createElement('h3'); h.textContent = 'Archive pictures'; sec.appendChild(h);
+    if (!waybackByPlot) {
+      var e = document.createElement('div'); e.className = 'dempty';
+      e.textContent = 'Archive pictures loading\u2026';
+      sec.appendChild(e); return sec;
+    }
+    var rec = waybackByPlot[id];
+    var caps = (rec && rec.captures) || [];
+    if (!caps.length) {
+      var e2 = document.createElement('div'); e2.className = 'dempty';
+      e2.textContent = 'No archive pictures found for this plot.';
+      sec.appendChild(e2); return sec;
+    }
+    var v = wbView(rec);
+    var grid = document.createElement('div'); grid.className = 'wbgrid';
+    caps.forEach(function (cap) {
+      var fig = document.createElement('figure'); fig.className = 'wbcard';
+      var label = monthYear(cap.date);
+      var svg = wbSvg(rec, cap, v);
+      svg.setAttribute('aria-label', (props.name || id) + ' satellite picture, ' + label);
+      fig.appendChild(svg);
+      var fc = document.createElement('figcaption');
+      fc.appendChild(document.createTextNode(label + ' '));
+      if (cap.res_m != null) {
+        var rs = document.createElement('span'); rs.className = 'wbres';
+        rs.textContent = '\u00b7 ' + cap.res_m + ' m';
+        fc.appendChild(rs);
+      }
+      fig.appendChild(fc);
+      fig.title = [label, cap.provider, cap.sensor, cap.res_m != null ? cap.res_m + ' m per pixel' : '']
+        .filter(Boolean).join(' \u00b7 ') + ' \u2014 tap to enlarge';
+      fig.addEventListener('click', function () { fig.classList.toggle('big'); });
+      grid.appendChild(fig);
+    });
+    sec.appendChild(grid);
+    var hint = document.createElement('div'); hint.className = 'sathint';
+    var last = caps[caps.length - 1];
+    hint.textContent = caps.length + ' dated picture' + (caps.length === 1 ? '' : 's') + ', oldest first. ' +
+      'The newest is from ' + monthYear(last.date) + ', so trees planted after that are not visible yet. ' +
+      'Yellow line: plot boundary. Tap a picture to enlarge.';
+    sec.appendChild(hint);
+    var src = document.createElement('div'); src.className = 'sathint';
+    var provs = [];
+    caps.forEach(function (c) { if (c.provider && provs.indexOf(c.provider) < 0) provs.push(c.provider); });
+    src.textContent = 'Source: Esri World Imagery Wayback' + (provs.length ? ' (' + provs.join(', ') + ')' : '') + '.';
+    sec.appendChild(src);
     return sec;
   }
 
@@ -1233,6 +1312,7 @@
 
     // PR4 sections: media gallery, linked trees, provenance out-links.
     wrap.appendChild(renderGallery(props));
+    wrap.appendChild(renderWayback(props));
     wrap.appendChild(renderSatellite(props));
     wrap.appendChild(renderTrees(props));
     wrap.appendChild(renderProvenance(props));
