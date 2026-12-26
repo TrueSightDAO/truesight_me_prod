@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-26T06:34:05Z",
+  "generated_at_utc": "2026-12-26T13:40:58Z",
   "source": "https://raw.githubusercontent.com/TrueSightDAO/agroverse-inventory/main/partners-inventory.json",
   "interpretation_hint": "Active Agroverse partner storage points. Each entry: partner slug, active SKU count, total inventory units across SKUs, and the top-3 products by stock. Use this for 'which partners are currently carrying inventory?' / 'who has the most stock?' / 'where can someone buy product X?'. The full per-item detail (price, GTIN, image, farm of origin, shipment ID) is at the source URL above. Partner location / region is NOT carried here — for region grouping you'd need the Agroverse Partners sheet, which requires authenticated access.",
   "total_active_partners": 23,
@@ -7,7 +7,7 @@
     {
       "slug": "kikis-cocoa",
       "active_sku_count": 3,
-      "total_inventory_units": 248,
+      "total_inventory_units": 246,
       "top_products": [
         {
           "product_id": "8-ounce-organic-cacao-nibs",
@@ -26,7 +26,7 @@
         {
           "product_id": "cacao-mass-bar-500g-ilheus-2024",
           "product_name": "Cacao Mass Bar – Oscar's Farm, Bahia Brazil, 2024 (500g)",
-          "inventory": 37,
+          "inventory": 35,
           "shipment": "AGL4",
           "farm": "Oscar"
         }
