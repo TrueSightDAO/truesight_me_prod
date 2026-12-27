@@ -446,6 +446,25 @@
           'https://raw.githubusercontent.com/TrueSightDAO/sunmint/main/trees/index.geojson?cb=' + Date.now(),
           'https://cdn.jsdelivr.net/gh/TrueSightDAO/sunmint@main/trees/index.geojson?cb=' + Date.now()
         ];
+        // Tree guardian names (Gary 2026-12-27). Source: lineage-assets map/adopted.geojson,
+        // which already shortens every name to first name + last initial (Gary 2026-12-23:
+        // never publish full guardian names in a public aggregate; the full name is only on
+        // the tree's own certificate). Keyed by QR. Non-fatal: no names if it fails to load.
+        var GUARDIAN_URLS = [
+          'https://raw.githubusercontent.com/TrueSightDAO/lineage-assets/main/map/adopted.geojson?cb=' + Date.now(),
+          'https://cdn.jsdelivr.net/gh/TrueSightDAO/lineage-assets@main/map/adopted.geojson'
+        ];
+        window.__guardians = {};
+        var guardiansReady = fetch(GUARDIAN_URLS[0])
+          .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error('first url')); })
+          .catch(function () { return fetch(GUARDIAN_URLS[1]).then(function (r) { return r.json(); }); })
+          .then(function (gj) {
+            ((gj && gj.features) || []).forEach(function (f) {
+              var p = (f && f.properties) || {};
+              if (p.qr_id && p.guardian) window.__guardians[p.qr_id] = String(p.guardian);
+            });
+          })
+          .catch(function () { /* map still works without names */ });
         // Pilot area default: Altamira region (Rancho Maranta, family of Jedielcio)
         var PILOT_CENTER = [-3.2940, -52.5780];
         var __viewChosen = false; // user picked a view -> plot auto-fit must not override
@@ -531,12 +550,14 @@
               var qrLink = qr
                 ? '<br/><a href="https://truesight.me/qr/?id=' + encodeURIComponent(qr) + '" target="_blank" rel="noopener">View linked QR profile ↗</a>'
                 : '';
+              var guardian = qr ? (window.__guardians[qr] || '') : '';
               var photo = p.photo_url || p.photoUrl || '';
               if (photo === 'N/A' || photo === 'na') photo = '';
               var popupHtml = (photo
                 ? '<img src="' + esc(photo) + '" onerror="this.style.display=\'none\';" alt="Tree photo" style="width:100%;max-width:220px;height:auto;border-radius:6px;border:1px solid #ddd;margin-bottom:6px;object-fit:cover;" loading="lazy"/>'
                 : '') + '<strong>' + (treeId || 'tree') + '</strong><br/>' +
-                  (p.species || '') + (p.status ? '<br/>' + p.status : '') + qrLink;
+                  (p.species || '') + (p.status ? '<br/>' + p.status : '') +
+                  (guardian ? '<br/>Tree guardian: <strong>' + esc(guardian) + '</strong>' : '') + qrLink;
               var tm = L.marker([lat, lng], { icon: icon }).addTo(map)
                 .bindPopup(popupHtml);
               // Tagged for deep-linking (2026-09-04): ?tree=<tree_id> or
@@ -560,7 +581,7 @@
               if (p.plot_id) {
                 (window.__treesByPlot = window.__treesByPlot || {})[p.plot_id] =
                   (window.__treesByPlot[p.plot_id] || []).concat(
-                    [{ id: treeId, qr: qr, species: p.species || '', status: p.status || '', marker: tm }]);
+                    [{ id: treeId, qr: qr, species: p.species || '', status: p.status || '', guardian: guardian, marker: tm }]);
               }
               window.__treeMarkers.push(tm);
             });
@@ -840,6 +861,7 @@
                   var extra = [];
                   if (t.species) extra.push(t.species);
                   if (t.status) extra.push(t.status);
+                  if (t.guardian) extra.push('guardian ' + t.guardian);
                   var label = esc(t.id || 'tree') + (extra.length ? ' \u2014 ' + esc(extra.join(', ')) : '');
                   if (t.qr) label = '<a href="https://truesight.me/qr/?id=' + encodeURIComponent(t.qr) + '" target="_blank" rel="noopener">' + label + '</a>';
                   popupHtml += '<li style="font-size:12px;">' + label + '</li>';
@@ -1146,10 +1168,13 @@
         function loadIndex() {
           var url = MAP_INDEX_URLS[0];
           fetch(url).then(function (r) { return r.ok ? r.json() : Promise.reject(new Error('first url')); })
-            .then(function (geo) { initMap(geo.features || []); })
             .catch(function () {
-              return fetch(MAP_INDEX_URLS[1]).then(function (r) { return r.json(); })
-                .then(function (geo) { initMap(geo.features || []); });
+              return fetch(MAP_INDEX_URLS[1]).then(function (r) { return r.json(); });
+            })
+            .then(function (geo) {
+              // Popups are built once, so wait for the guardian names, but never more than 3 s.
+              var cap = new Promise(function (res) { setTimeout(res, 3000); });
+              return Promise.race([guardiansReady, cap]).then(function () { initMap(geo.features || []); });
             })
             .catch(function () {
               // Last resort: show the map with the pilot-area default basemap only.

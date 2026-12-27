@@ -533,11 +533,20 @@
             var param = treeId
               ? 'tree=' + encodeURIComponent(treeId)
               : 'qr=' + encodeURIComponent(manifest.qr_id);
+            // 2026-12-27 (Gary): the tree link opens the plot explorer, which shows the
+            // tree's popup (photo, guardian) next to its plot's detail (owner, size, media,
+            // satellite history). The programme page stays as a second, smaller link.
+            var explorerUrl = '/sunmint/plots/?' + param;
             var sunmintUrl = '/sunmint.html?' + param;
             relatedHtml +=
+              '<a class="qr-related-link" href="' + escapeHtml(explorerUrl) + '" target="_blank" rel="noopener">' +
+                '<span class="label">🌱 Your tree</span>' +
+                '<span class="value">See your tree on the map' +
+                  ' <span class="arrow">↗</span></span>' +
+              '</a>' +
               '<a class="qr-related-link" href="' + escapeHtml(sunmintUrl) + '" target="_blank" rel="noopener">' +
-                '<span class="label">🌱 SunMint impact map</span>' +
-                '<span class="value">View this tree on the map' +
+                '<span class="label">SunMint</span>' +
+                '<span class="value">About the SunMint programme' +
                   ' <span class="arrow">↗</span></span>' +
               '</a>';
           }
