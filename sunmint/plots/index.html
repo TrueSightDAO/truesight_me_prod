@@ -198,6 +198,12 @@
     'https://raw.githubusercontent.com/TrueSightDAO/sunmint/main/trees/index.geojson?cb=' + Date.now(),
     'https://cdn.jsdelivr.net/gh/TrueSightDAO/sunmint@main/trees/index.geojson'
   ];
+  // Tree guardian names (Gary 2026-12-27), already shortened to first name + last initial
+  // by lineage-assets (Gary 2026-12-23: no full names in a public aggregate). Keyed by QR.
+  var GUARDIAN_URLS = [
+    'https://raw.githubusercontent.com/TrueSightDAO/lineage-assets/main/map/adopted.geojson?cb=' + Date.now(),
+    'https://cdn.jsdelivr.net/gh/TrueSightDAO/lineage-assets@main/map/adopted.geojson'
+  ];
   var GALLERY_BASE = 'https://raw.githubusercontent.com/TrueSightDAO/farm_media_manifests/main/galleries/';
   var ASSET_BASE = 'https://agroverse.shop/assets/images/farms/';
   // PR8b: per-plot Sentinel-2 history (sunmint/satellite/manifest.json). The 'plots' key is
@@ -313,6 +319,9 @@
   var mediaByPlot = null;  // {plot_id: [item, ...]} from the PR1 index (gallery source of truth)
   var treesByPlot = {};    // {plot_id: [{tree_id,species,status,qr_code,photo_url}]} -- trees/index.geojson join
   var treeIndex = {};      // {'t:'+tree_id|'q:'+qr_code -> plot_id} -- reverse index for ?tree=/?qr= deep-links
+  var allTrees = [];       // every tree with a point, incl. ones outside any plot (map markers)
+  var treeMarkers = {};    // {'t:'+tree_id|'q:'+qr_code -> L.circleMarker}
+  var treeLayer = null;    // L.layerGroup of the tree markers (Gary 2026-12-27)
   var galleryByFarm = {};  // {farm_id: {hero:[tile], gallery:[tile]}} from farm_media_manifests/galleries/*.json
   var galleryTried = {};   // farm_id -> true once we've attempted the fetch (avoid repeated 404s)
   var satelliteByPlot = null;  // plot_id -> [scene,...] from satellite/manifest.json 'plots' key | null until loaded
@@ -412,13 +421,28 @@
 
   function fetchTrees() {
     // Non-fatal: the tree list is a bonus section; a failure must not break the explorer.
-    return fetchJsonChain(TREES_URLS, 0).then(function (gj) {
+    var guardians = {};
+    var names = fetchJsonChain(GUARDIAN_URLS, 0).then(function (a) {
+      ((a && a.features) || []).forEach(function (f) {
+        var p = (f && f.properties) || {};
+        if (p.qr_id && p.guardian) guardians[p.qr_id] = String(p.guardian);
+      });
+    }).catch(function () { /* the list still works without names */ });
+    return Promise.all([fetchJsonChain(TREES_URLS, 0), names]).then(function (res) {
+      var gj = res[0];
       (gj && gj.features ? gj.features : []).forEach(function (f) {
         var p = (f && f.properties) || {};
+        var c = (f && f.geometry && f.geometry.type === 'Point' && f.geometry.coordinates) || null;
+        var t = {
+          tree_id: p.tree_id, species: p.species, status: p.status, qr_code: p.qr_code,
+          guardian: (p.qr_code && guardians[p.qr_code]) || '',
+          photo_url: (p.photo_url && p.photo_url !== 'N/A' && p.photo_url !== 'na') ? p.photo_url : '',
+          plot_id: p.plot_id || '',
+          lat: c ? Number(c[1]) : NaN, lng: c ? Number(c[0]) : NaN
+        };
+        if (!isNaN(t.lat) && !isNaN(t.lng)) allTrees.push(t);
         if (!p.plot_id) return;
-        (treesByPlot[p.plot_id] = treesByPlot[p.plot_id] || []).push({
-          tree_id: p.tree_id, species: p.species, status: p.status, qr_code: p.qr_code
-        });
+        (treesByPlot[p.plot_id] = treesByPlot[p.plot_id] || []).push(t);
         if (p.tree_id) treeIndex['t:' + p.tree_id] = p.plot_id;
         if (p.qr_code) treeIndex['q:' + p.qr_code] = p.plot_id;
       });
@@ -491,6 +515,7 @@
     plotList.sort(function (a, b) {
       return String(a.props.name || a.id).localeCompare(String(b.props.name || b.id));
     });
+    renderTreeMarkers();
     renderFilters();
     renderList();
     renderSkipped();
@@ -611,9 +636,73 @@
     host.appendChild(dq);
   }
 
+  // ---- Tree markers (Gary 2026-12-27) -------------------------------------
+  // One dot per registered tree, over the plot polygons. Linked trees (with a QR) are solid
+  // green; trees not yet linked are hollow. The popup matches the in-page impact map
+  // (sunmint.html): photo, id, species, status, guardian (short name), QR profile link.
+  var TREE_LINKED = { radius: 5, color: '#fff', weight: 1.5, fillColor: '#2e7d32', fillOpacity: 1 };
+  var TREE_OPEN = { radius: 4, color: '#2e7d32', weight: 2, fillColor: '#fff', fillOpacity: 0.9 };
+  function treePopupHtml(t) {
+    var h = '';
+    if (t.photo_url) h += '<img src="' + esc(t.photo_url) + '" alt="Tree photo" loading="lazy" onerror="this.style.display=\'none\';" style="display:block;width:220px;max-width:100%;height:150px;border-radius:6px;border:1px solid #ddd;margin-bottom:6px;object-fit:cover;"/>';  // fixed height: the popup's size is known when it opens, so Leaflet pans it fully into view (phones)
+    h += '<strong>' + esc(t.tree_id || 'tree') + '</strong>';
+    if (t.species) h += '<br/>' + esc(t.species);
+    if (t.status) h += '<br/>' + esc(t.status);
+    if (t.guardian) h += '<br/>Tree guardian: <strong>' + esc(t.guardian) + '</strong>';
+    if (t.qr_code) h += '<br/><a href="https://truesight.me/qr/?id=' + encodeURIComponent(t.qr_code) + '" target="_blank" rel="noopener">View linked QR profile ↗</a>';
+    return h;
+  }
+  function treeVisible(t) {
+    if (!t.plot_id || !layers[t.plot_id]) return true;   // trees outside a drawn plot always show
+    return isVisible(layers[t.plot_id].props);
+  }
+  function renderTreeMarkers() {
+    if (treeLayer) map.removeLayer(treeLayer);
+    // Own pane above the plot polygons (overlayPane is 400): select() brings the chosen
+    // plot to the front, which otherwise covers its trees and swallows their clicks.
+    if (!map.getPane('trees')) map.createPane('trees').style.zIndex = 450;
+    treeLayer = L.layerGroup().addTo(map);
+    treeMarkers = {};
+    allTrees.forEach(function (t) {
+      var m = L.circleMarker([t.lat, t.lng], L.extend({ pane: 'trees' }, t.qr_code ? TREE_LINKED : TREE_OPEN))
+        .bindPopup(treePopupHtml(t), { maxWidth: 240 });
+      m.on('click', function () { focusTree(t, false); });
+      m.__tree = t;
+      if (treeVisible(t)) m.addTo(treeLayer);
+      if (t.tree_id) treeMarkers['t:' + t.tree_id] = m;
+      if (t.qr_code) treeMarkers['q:' + t.qr_code] = m;
+    });
+  }
+  function syncTreeMarkers() {
+    if (!treeLayer) return;
+    allTrees.forEach(function (t) {
+      var m = treeMarkers[t.tree_id ? 't:' + t.tree_id : 'q:' + t.qr_code];
+      if (!m) return;
+      var vis = treeVisible(t);
+      if (vis && !treeLayer.hasLayer(m)) m.addTo(treeLayer);
+      else if (!vis && treeLayer.hasLayer(m)) treeLayer.removeLayer(m);
+    });
+  }
+  // Focus one tree: select its plot (detail panel + highlighted list row), carry it in the
+  // URL as ?qr= (or ?tree=), and open its popup. fromList also flies the map to it.
+  function focusTree(t, fromList) {
+    if (t.plot_id && layers[t.plot_id] && selectedId !== t.plot_id) select(t.plot_id, false);
+    deep.qr = t.qr_code || null;
+    deep.tree = t.qr_code ? null : (t.tree_id || null);
+    if (selectedId && layers[selectedId]) renderDetail(selectedId, layers[selectedId].props);
+    syncUrl();
+    var m = treeMarkers[t.qr_code ? 'q:' + t.qr_code : 't:' + t.tree_id];
+    if (!m) return;
+    if (fromList) {
+      map.setView(m.getLatLng(), Math.max(map.getZoom(), 18), { animate: false });
+    }
+    if (!m.isPopupOpen()) m.openPopup();
+  }
+
   function applyFilters() {
     renderFilters();
     renderList();
+    syncTreeMarkers();
     // hide/show map layers + refit to the visible set
     var bounds = [];
     plotList.forEach(function (p) {
@@ -824,12 +913,19 @@
     if (tid || qr) {
       deep.tree = tid; deep.qr = qr;               // set AFTER select() so select's clear doesn't wipe it
       if (pid && layers[pid]) renderDetail(pid, layers[pid].props);
+      var dm = treeMarkers[qr ? 'q:' + qr : 't:' + tid];
+      // No animation: a popup opened mid-zoom isn't auto-panned, and on a phone its top
+      // then hides under the site nav.
+      if (dm) { map.setView(dm.getLatLng(), 18, { animate: false }); dm.openPopup(); }
     }
     syncUrl();
     // PR11c: after a ?plot= (or ?tree=/?qr=) deep link resolves on mobile, bring the
     // detail panel into view so the user lands on the satellite slider, not the top of
     // the plot list. Double-rAF so the panel has laid out before we measure/scroll.
-    if (pid && layers[pid]) {
+    // A tree link (?qr=/?tree=, e.g. from the tree's QR page, mostly opened on a phone after
+    // scanning a bar) is about the tree, so keep the map and its popup in view; the map is
+    // already first on a narrow screen. Only a plain ?plot= link jumps to the detail panel.
+    if (pid && layers[pid] && !(tid || qr)) {
       var _scrollOnce = function () { scrollDetailIntoView(); };
       if (window.requestAnimationFrame) {
         requestAnimationFrame(function () { requestAnimationFrame(_scrollOnce); });
@@ -998,7 +1094,7 @@
       }
       li.appendChild(left);
       var sp = document.createElement('span'); sp.className = 'sp';
-      sp.textContent = [t.species, t.status].filter(Boolean).join(' · ');
+      sp.textContent = [t.guardian ? 'Guardian: ' + t.guardian : '', t.species, t.status].filter(Boolean).join(' · ');
       li.appendChild(sp);
       var lnk = document.createElement('button');
       lnk.type = 'button'; lnk.className = 'tlink'; lnk.title = 'Copy a shareable link to this tree';
@@ -1010,6 +1106,14 @@
         copyLink(lnk);
       });
       li.appendChild(lnk);
+      if (!isNaN(t.lat)) {
+        li.style.cursor = 'pointer';
+        li.title = 'Show this tree on the map';
+        li.addEventListener('click', function (e) {
+          if (e.target.closest && e.target.closest('a,button')) return;  // keep the QR link + copy button
+          focusTree(t, true);
+        });
+      }
       ul.appendChild(li);
     });
     sec.appendChild(ul);
