@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-27T13:54:48Z",
+  "generated_at_utc": "2026-12-27T22:37:24Z",
   "regenerated_by": "https://github.com/TrueSightDAO/truesight_me_beta/blob/main/.github/workflows/stats-refresh.yml",
   "source_script": "https://github.com/TrueSightDAO/truesight_me_beta/blob/main/scripts/build_stats_current.py",
   "llms_orientation": "https://truesight.me/llms.txt",
@@ -8,7 +8,7 @@
     "mission": "Restore 10,000 hectares of Amazon rainforest."
   },
   "members": {
-    "generated_at": "2026-12-27T13:21:27Z",
+    "generated_at": "2026-12-27T20:20:58Z",
     "total_contributors": 502,
     "total_tdg_controlled_sum": 2599041.94,
     "governors_count": 10,
@@ -97,7 +97,7 @@
     "directory_url": "https://truesight.me/members.html"
   },
   "treasury": {
-    "generated_at": "2026-12-27T13:48:33.562Z",
+    "generated_at": "2026-12-27T21:48:35.939Z",
     "schema_version": 5,
     "trigger": "cron",
     "currency_totals": {
@@ -1063,7 +1063,7 @@
     }
   },
   "sunmint": {
-    "generated_at_utc": "2026-12-27T13:54:48Z",
+    "generated_at_utc": "2026-12-27T22:37:24Z",
     "source_script": "https://github.com/TrueSightDAO/truesight_me_beta/blob/main/scripts/build_stats_current.py",
     "schema": "sunmint_index/1",
     "north_star": {
@@ -1074,8 +1074,8 @@
     "trees": {
       "total": 776,
       "by_status": {
-        "LINKED": 64,
-        "NEW": 712
+        "LINKED": 65,
+        "NEW": 711
       },
       "by_species": {
         "Cacao - Forestero": 582,
