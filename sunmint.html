@@ -832,6 +832,25 @@
               if (pt) popupHtml += '<br/>Type: <span style="font-weight:600;">' + esc(PT_LABEL[pt] || pt) + '</span>';
               var ha = props.hectares || props.area_ha;
               if (ha) popupHtml += '<br/>' + esc(ha) + ' ha';
+              // KAN-21 U4: expected vs counted tree counts. `counted_trees` = observed trees
+              // whose point falls inside the ring; `expected_trees` = polygon hectares x the
+              // 3.0 m planting grid, or a governor sheet override. The estimate is gated --
+              // never emitted for mature/enrichment/research/nursery/infrastructure plots --
+              // so an absent expected count is a real answer, not missing data.
+              var countedT = props.counted_trees;
+              if (countedT == null) countedT = ((window.__treesByPlot || {})[id] || []).length;
+              popupHtml += '<br/>Trees counted: <strong>' + esc(countedT) + '</strong>';
+              var expT = props.expected_trees;
+              if (expT != null && expT !== '') {
+                var srcT = String(props.expected_trees_source || '').toLowerCase();
+                var srcLabel = srcT === 'sheet' ? 'governor figure' : (srcT === 'estimate' ? '3 m grid estimate' : '');
+                popupHtml += '<br/>Expected trees: <strong>' + esc(expT) + '</strong>' +
+                  (srcLabel ? ' <span style="color:#6b645c">(' + esc(srcLabel) + ')</span>' : '');
+              } else if (pt) {
+                popupHtml += '<br/>Expected trees: <span style="color:#6b645c">not estimated (' + esc(PT_LABEL[pt] || pt) + ')</span>';
+              } else {
+                popupHtml += '<br/>Expected trees: <span style="color:#6b645c">not estimated</span>';
+              }
               if (props.owner) popupHtml += '<br/>Owner: ' + esc(props.owner);
               if (props.region) popupHtml += '<br/>Region: ' + esc(props.region);
               if (props.verified_at) popupHtml += '<br/>Verified: ' + esc(props.verified_at);

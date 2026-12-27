@@ -131,6 +131,12 @@ test.describe('SunMint impact map', () => {
     await expect(page.locator('#impactMap .leaflet-popup')).toBeVisible({ timeout: 30_000 });
     await expect(page.locator('.leaflet-popup-content')).toContainText('Rancho Maranta Plot 1', { timeout: 15_000 });
 
+    // KAN-21 U4: the plot popup must surface BOTH tree numbers -- observed vs expected --
+    // and carry the expected count's provenance, so a 3 m-grid heuristic never reads as an
+    // observation. RM-P1 is a restoration plot, so its expected count is present.
+    await expect(page.locator('.leaflet-popup-content')).toContainText('Trees counted', { timeout: 15_000 });
+    await expect(page.locator('.leaflet-popup-content')).toContainText('Expected trees', { timeout: 15_000 });
+
     // Chosen plot reflected in the hidden source-of-truth select.
     const selVal = await page.evaluate(() => (document.getElementById('plotSelect') || { value: '' }).value);
     expect(selVal).toBe('plot:RM-P1');
