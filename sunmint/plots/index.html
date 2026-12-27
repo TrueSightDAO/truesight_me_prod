@@ -942,6 +942,23 @@
     dl.appendChild(dt); dl.appendChild(dd);
   }
 
+  // KAN-21 U4: honest label for a plot's expected tree count. Never render a bare number
+  // without its provenance -- 'estimate' is a 3.0 m planting-grid heuristic against the
+  // polygon area, 'sheet' is a governor override that beats the heuristic. The generator
+  // deliberately emits no estimate for mature/enrichment/research/nursery/infrastructure
+  // plots (an established stand is not a net-new grid), so absence is a real answer.
+  function treeCountLabel(props) {
+    var n = props.expected_trees;
+    if (n == null || n === '') {
+      var pt = String(props.plot_type || props.plotType || '').toLowerCase();
+      return pt ? 'not estimated (' + (PT_LABEL[pt] || pt).toLowerCase() + ' stand)' : 'not estimated';
+    }
+    var src = String(props.expected_trees_source || '').toLowerCase();
+    if (src === 'sheet') return n + ' (governor figure)';
+    if (src === 'estimate') return n + ' (3 m grid estimate)';
+    return String(n);
+  }
+
   // Resolve a gallery image src ('../../assets/images/farms/FARM-IMG_x.jpg') to a public
   // URL on agroverse.shop, and pair it with the plot index item it corresponds to
   // (same basename) so we can caption it with captured_at.
@@ -1068,8 +1085,16 @@
 
   function renderTrees(props) {
     var sec = document.createElement('div'); sec.className = 'dsec';
-    var h = document.createElement('h3'); h.textContent = 'Trees'; sec.appendChild(h);
     var ts = treesByPlot[props.plot_id] || [];
+    // KAN-21 U4: put the count context directly above the list -- observing 9 trees out of
+    // an expected 1129 is a very different story from 9 of 9, and the heading alone hid it.
+    var counted = props.counted_trees;
+    if (counted == null) counted = ts.length;
+    var exp = props.expected_trees;
+    var h = document.createElement('h3');
+    h.textContent = 'Trees (' + counted + ' counted' +
+      ((exp != null && exp !== '') ? ' / ' + exp + ' expected' : '') + ')';
+    sec.appendChild(h);
     if (!ts.length) {
       var e = document.createElement('div'); e.className = 'dempty';
       e.textContent = 'No linked trees in this plot.';
@@ -1402,6 +1427,12 @@
     var pt = props.plot_type || props.plotType;
     if (pt) row(dl, 'Plot type', PT_LABEL[String(pt).toLowerCase()] || pt);
     row(dl, 'Hectares', props.hectares != null ? String(props.hectares) : null);
+    // KAN-21 U4: observed vs expected tree count. Both are emitted by the generator
+    // (sunmint/SCHEMA.md); fall back to the trees/index.geojson join if a prop is absent.
+    var countedTrees = props.counted_trees;
+    if (countedTrees == null) countedTrees = (treesByPlot[props.plot_id] || []).length;
+    row(dl, 'Trees counted', String(countedTrees));
+    row(dl, 'Expected trees', treeCountLabel(props));
     row(dl, 'Owner', props.owner);
     row(dl, 'Region', props.region);
     row(dl, 'Verified', props.verified_at);
