@@ -694,8 +694,8 @@ def summarize_sunmint(trees: dict | None, plots: dict | None,
         "plots, farms) plus its media archive (MAP). Use this to answer 'how "
         "many trees have you planted?', 'how many plots / hectares?', 'which "
         "farms and where?', and 'what farm footage / videos / transcriptions "
-        "exist?'. Progress toward the 10,000-hectare mission is plots."
-        "total_hectares vs 10000."
+        "exist?'. Progress toward the 25,000-hectare mission is plots."
+        "total_hectares vs 25000."
     )
     return out
 
@@ -727,10 +727,10 @@ def write_sunmint_index() -> dict:
         "source_script": "https://github.com/TrueSightDAO/truesight_me_beta/blob/main/scripts/build_stats_current.py",
         "schema": "sunmint_index/1",
         "north_star": {
-            "mission": "Restore 10,000 hectares of Amazon rainforest.",
+            "mission": "Restore 25,000 hectares of Brazil's Amazon and Atlantic rainforests.",
             "progress_hectares": summary.get("plots", {}).get("total_hectares"),
             "progress_pct": (
-                round(100.0 * (summary.get("plots", {}).get("total_hectares") or 0) / 10000.0, 4)
+                round(100.0 * (summary.get("plots", {}).get("total_hectares") or 0) / 25000.0, 4)
             ),
         },
         "trees": summary.get("trees"),
@@ -763,7 +763,7 @@ def build_stats(sunmint: dict | None = None) -> dict:
         "llms_orientation": "https://truesight.me/llms.txt",
         "north_star": {
             "purpose": "Heal the world with love.",
-            "mission": "Restore 10,000 hectares of Amazon rainforest.",
+            "mission": "Restore 25,000 hectares of Brazil's Amazon and Atlantic rainforests.",
         },
         "members": summarize_members(members_idx),
         "treasury": summarize_treasury(treasury),
