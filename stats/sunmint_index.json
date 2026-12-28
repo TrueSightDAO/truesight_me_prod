@@ -1,11 +1,11 @@
 {
-  "generated_at_utc": "2026-12-28T07:19:51Z",
+  "generated_at_utc": "2026-12-28T22:56:10Z",
   "source_script": "https://github.com/TrueSightDAO/truesight_me_beta/blob/main/scripts/build_stats_current.py",
   "schema": "sunmint_index/1",
   "north_star": {
     "mission": "Restore 25,000 hectares of Brazil's Amazon and Atlantic rainforests.",
-    "progress_hectares": 424.21,
-    "progress_pct": 1.6968
+    "progress_hectares": null,
+    "progress_pct": 0.0
   },
   "trees": {
     "total": 776,
@@ -27,27 +27,7 @@
     "source": "https://raw.githubusercontent.com/TrueSightDAO/sunmint/main/trees/index.geojson"
   },
   "plots": {
-    "total": 23,
-    "by_status": {
-      "planted": 1,
-      "proposed": 22
-    },
-    "total_hectares": 424.21,
-    "by_region": {
-      "Altamira, Para": 7,
-      "Medio Xingu, Para": 3,
-      "Uruara, Para": 2,
-      "Pacaja, Para": 2,
-      "Pacajá, Pará": 2,
-      "Medicilandia, Para": 1,
-      "Itajuibe, Bahia": 1,
-      "Itacare, Bahia": 1,
-      "Urucuca, Bahia, Brazil": 1,
-      "Urucuca, Bahia": 1,
-      "unknown": 1,
-      "Anapu, Pará": 1
-    },
-    "source": "https://raw.githubusercontent.com/TrueSightDAO/sunmint/main/plots/index.geojson"
+    "error": "plot index unavailable"
   },
   "farms": {
     "total": 16,
