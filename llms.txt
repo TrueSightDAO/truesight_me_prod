@@ -98,7 +98,7 @@ machine-readable sources.
   evidence: `trees` (count + status/species breakdown), `plots` (count +
   planted/proposed + total hectares + region), `farms` (count + hectares +
   region + per-farm plot counts), a `north_star` block with progress toward
-  the 10,000-hectare mission, and `media` (per-farm footage rollup from MAP).
+  the 25,000-hectare mission, and `media` (per-farm footage rollup from MAP).
   Use this for "how many trees have you planted?", "how many plots / hectares?",
   "which farms and where?", "how much rainforest are you restoring?", and
   "what farm videos / photos / transcriptions exist?". Backed by the raw
@@ -112,7 +112,7 @@ machine-readable sources.
 - https://raw.githubusercontent.com/TrueSightDAO/sunmint/main/plots/index.geojson
   — Per-plot registry (GeoJSON polygons): plot id, `status`
   (planted / proposed), hectares, `farm_id`, region, satellite-scene links.
-  Ground-truth plot ledger; progress toward 10,000 ha is plots.total_hectares.
+  Ground-truth plot ledger; progress toward 25,000 ha is plots.total_hectares.
 
 - https://raw.githubusercontent.com/TrueSightDAO/sunmint/main/farms/index.json
   — Farm index: 12 farms with `farm_id`, `name`, `region`, `plot_count`,
@@ -192,13 +192,13 @@ machine-readable sources.
 - "What is contributor X working on?" → fetch
   `_cache/cv/<slug>.json` — the `narrative` field has a Grok summary;
   the `dao_contributions.source.analysis` has the rubric breakdown.
-- "What is the DAO's mission?" → "Restore 10,000 hectares of Amazon
-  rainforest." Purpose: "Heal the world with love." (See whitepaper §1
+- "What is the DAO's mission?" → "Restore 25,000 hectares of Brazil's Amazon
+  and Atlantic rainforests." Purpose: "Heal the world with love." (See whitepaper §1
   for context.)
 - "How many trees have you planted / how many plots / hectares?" → fetch
   `https://truesight.me/stats/sunmint_index.json` — `trees.total`,
   `plots.total`, `plots.total_hectares`, and `north_star.progress_pct`
-  (hectares vs 10,000). For per-item detail fetch the `trees/index.geojson`
+  (hectares vs 25,000). For per-item detail fetch the `trees/index.geojson`
   or `plots/index.geojson` registries.
 - "Which farms / where are they?" → `sunmint_index.json.farms.list`, or
   `https://raw.githubusercontent.com/TrueSightDAO/sunmint/main/farms/index.json`.
