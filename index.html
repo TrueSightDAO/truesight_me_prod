@@ -67,20 +67,54 @@
           building and contributing to social ventures that drive social and environmental justice, alleviating
           suffering. Profits from our ventures boost token value and unlock meaningful, transparent impact.
         </p>
+        <p class="hero-proof">
+          Every tree we plant is photographed, GPS-tagged and on a public map, and every contribution and
+          dollar is on an open ledger anyone can check.
+        </p>
         <div class="cta-row">
-          <a class="cta primary" href="/whitepaper/">
-            View Whitepaper
-          </a>
-          <a class="cta secondary" href="#movement">Co-Create</a>
-          <a class="cta tertiary" href="https://dapp.truesight.me" target="_blank" rel="noreferrer">
-            Access DApp
-          </a>
-          <a class="cta tertiary" href="security-dashboard/">
-            Security Dashboard
-          </a>
+          <a class="cta primary" href="#movement">Join the movement</a>
+          <a class="cta secondary" href="/sunmint/plots/">See every tree on the map</a>
+          <a class="cta tertiary" href="/whitepaper/">View Whitepaper</a>
         </div>
 
       </header>
+
+      <style>
+        .hero-proof { font-weight: 600; }
+        #proof { padding-top: var(--space-lg); padding-bottom: var(--space-lg); }
+        .proof-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-md); }
+        @media (max-width: 768px) { .proof-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm); } }
+        .proof-card { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px;
+          padding: var(--space-md); border-radius: 16px; background: rgba(255,255,255,0.6);
+          border: 1px solid rgba(244,163,0,0.15); text-decoration: none; color: inherit; min-width: 0; }
+        .proof-card:hover { border-color: rgba(244,163,0,0.5); }
+        .proof-value { font-size: clamp(1.25rem, 3vw, 1.9rem); font-weight: 700; color: var(--accent, #1f6f43); overflow-wrap: anywhere; margin: 0; }
+        .proof-label { font-size: 0.9rem; color: var(--muted); }
+        .proof-source { text-align: center; margin-top: var(--space-sm); font-size: 0.875rem; color: var(--muted); }
+        .verify-row { margin-top: var(--space-lg); text-align: center; }
+      </style>
+
+      <section id="proof" aria-label="TrueSight DAO at a glance">
+        <div class="proof-grid">
+          <a class="proof-card" href="/sunmint/plots/">
+            <span class="proof-value" data-proof="trees">776</span>
+            <span class="proof-label">Trees planted, each on a public map</span>
+          </a>
+          <a class="proof-card" href="/members.html">
+            <span class="proof-value" data-proof="contributors">502</span>
+            <span class="proof-label">Contributors on the ledger</span>
+          </a>
+          <a class="proof-card" href="/treasury/">
+            <span class="proof-value stat-value" data-key="USD_TREASURY_BALANCE">—</span>
+            <span class="proof-label">USD in the treasury</span>
+          </a>
+          <a class="proof-card" href="#system-stats">
+            <span class="proof-value stat-value" data-key="PAST_30_DAYS_SALES">—</span>
+            <span class="proof-label">Sales in the past 30 days</span>
+          </a>
+        </div>
+        <p class="proof-source">Live from our public ledgers. <a class="text-link" href="#system-stats">See all statistics</a></p>
+      </section>
 
       <style>
         /* Three initiative tiles: all on one row on desktop/tablet, single column
@@ -137,9 +171,11 @@
               </p>
               <ul>
                 <li>Agroforestry systems that revitalize the biome</li>
-                <li>Carbon credits unlocked as cacao trees are planted</li>
+                <li>Every tree photographed, GPS-tagged and on a public map</li>
               </ul>
               <div>
+                <a class="text-link" href="/sunmint/plots/">See every tree</a>
+                <span style="color: var(--muted);">·</span>
                 <a class="text-link" href="sunmint.html">Explore Sunmint</a>
                 <span style="color: var(--muted);">·</span>
                 <a class="text-link" href="https://truesight.me/dao/sunmit/project" target="_blank" rel="noreferrer">Project Board</a>
@@ -157,11 +193,11 @@
               <div class="pill">Lineage</div>
               <h3>Experiential-Learning Credentialing</h3>
               <p>
-                Schools, studios, and communities issue portable, verifiable credentials co-stamped by the DAO — optionally with a cacao tree planted per credential or a transparent donation ledger.
+                Schools, studios, and communities issue portable, verifiable credentials co-stamped by the DAO — optionally with a tree planted per credential or a transparent donation ledger.
               </p>
               <ul>
                 <li>Portable, QR-discoverable member credentials</li>
-                <li>A cacao tree per credential (optional)</li>
+                <li>A tree planted per credential (optional)</li>
                 <li>Transparent program donation ledgers</li>
               </ul>
               <div>
@@ -174,102 +210,80 @@
         </div>
       </section>
 
-      <section id="ecosystem-updates" class="ecosystem-updates-section" aria-labelledby="ecosystem-updates-heading">
-        <p class="pill">Community signal</p>
-        <h2 id="ecosystem-updates-heading">Recent ecosystem updates</h2>
+      <section id="governance">
+        <p class="pill">Governed by the community</p>
+        <h2>How It Works</h2>
         <p class="section-lead">
-          Short summaries from published <strong>Beer Hall</strong> digests (git-backed). Full list and pagination on
-          <a class="text-link" href="beerhall/updates.html">Beer Hall digests</a>; source in
-          <a
-            class="text-link"
-            href="https://github.com/TrueSightDAO/ecosystem_change_logs"
-            target="_blank"
-            rel="noopener noreferrer"
-            >ecosystem_change_logs</a
-          >.
+          Our community-led workflow uncovers imbalances, imagines healing solutions, builds alternative business
+          models, and reinvests results back into people and the planet.
         </p>
-        <div id="ecosystem-updates-root" class="ecosystem-updates-root">
-          <p class="ecosystem-updates-status">Loading recent updates…</p>
+        <div class="steps">
+          <article class="step-card">
+            <h3>Discover Problems</h3>
+            <p>Map the concrete bottlenecks facing our cacao stewards—fair pay, logistics, liquidity—and choose the one DAO members can unblock next.</p>
+          </article>
+          <article class="step-card">
+            <h3>Build to Solve</h3>
+            <p>Prototype the lean fix—new TDG scoring scripts, agroverse runs, or warehouse playbooks—and ship it openly so members can contribute.</p>
+          </article>
+          <article class="step-card">
+            <h3>Generate Returns</h3>
+            <p>Move cacao, report impact, and circulate TDG so each pilot pays contributors, replenishes inventory, and grows transparent treasury value.</p>
+          </article>
+          <article class="step-card">
+            <h3>Transform Communities</h3>
+            <p>Recycle profits and lessons into the next experiment—fund guardians, expand Sunmint plots, and make the compassion flywheel spin faster.</p>
+          </article>
+        </div>
+        <div class="verify-row">
+          <h3>Check it yourself</h3>
+          <p>
+            <a class="text-link" href="/ledger/explorer/">Ledger explorer</a>
+            <span style="color: var(--muted);">·</span>
+            <a class="text-link" href="/treasury/">Treasury breakdown</a>
+            <span style="color: var(--muted);">·</span>
+            <a class="text-link" href="/members.html">Members directory</a>
+            <span style="color: var(--muted);">·</span>
+            <a class="text-link" href="/security-dashboard/">Security dashboard</a>
+            <span style="color: var(--muted);">·</span>
+            <a class="text-link" href="https://github.com/TrueSightDAO" target="_blank" rel="noreferrer">Open-source code</a>
+          </p>
         </div>
       </section>
 
-
-      <section id="platform-services">
-        <p class="pill">Platform services</p>
-        <h2>Platform Services</h2>
-        <p class="section-lead">
-          Three services power the DAO's operations. Each has its own domain and purpose.
-        </p>
-
-        <div class="card-grid">
-          <article class="card card--media-top">
-            <div class="card-body">
-              <div class="pill">Sophia</div>
-              <h3>Autopilot — AI SRE &amp; Developer Assistant</h3>
-              <p>
-                An autonomous agent that manages DAO infrastructure, processes QR codes, files PRs, runs diagnostics,
-                and executes approved actions on behalf of verified governors. Lives on EC2, works in Telegram.
-              </p>
-              <ul>
-                <li>Infrastructure monitoring and incident response</li>
-                <li>QR code scanning and inventory tracking</li>
-                <li>Automated PR creation and code fixes</li>
-                <li>Oracle readings and attention direction</li>
-              </ul>
-              <div>
-                <a class="text-link" href="https://github.com/TrueSightDAO/truesight_autopilot" target="_blank" rel="noreferrer">Source →</a>
-                <span style="color: var(--muted);">·</span>
-                <a class="text-link" href="https://sophia.truesight.me" target="_blank" rel="noreferrer">Chat with Sophia</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="card card--media-top">
-            <div class="card-body">
-              <div class="pill">Edgar</div>
-              <h3>DAO Protocol API</h3>
-              <p>
-                The operational backbone. Every DAO action — contributions, inventory, sales, votes, credentialing —
-                flows through Edgar as a signed event. No API keys, just RSA-2048 signatures.
-              </p>
-              <ul>
-                <li>Submit signed events via <code>POST /dao/submit_contribution</code></li>
-                <li>Sandbox for experimenting with payloads</li>
-                <li>GAS proxy for cross-border DApp access</li>
-                <li>Stripe webhook handler for subscriptions</li>
-              </ul>
-              <div>
-                <a class="text-link" href="https://edgar.truesight.me" target="_blank" rel="noreferrer">edgar.truesight.me →</a>
-                <span style="color: var(--muted);">·</span>
-                <a class="text-link" href="https://dapp.truesight.me" target="_blank" rel="noreferrer">DApp Tools</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="card card--media-top">
-            <div class="card-body">
-              <div class="pill">Perch</div>
-              <h3>Market Steward</h3>
-              <p>
-                Market intelligence and sentiment analysis. Perch ingests daily news, extracts sentiment entities,
-                and surfaces market signals to inform DAO strategy and treasury decisions.
-              </p>
-              <ul>
-                <li>Daily news ingestion and sentiment scoring</li>
-                <li>Entity correlation over time</li>
-                <li>Market signal generation for treasury ops</li>
-                <li>Backtesting and strategy evaluation</li>
-              </ul>
-              <div>
-                <a class="text-link" href="https://perch.truesight.me" target="_blank" rel="noreferrer">perch.truesight.me →</a>
-              </div>
-            </div>
-          </article>
+      <section id="movement">
+        <div class="split">
+          <div>
+            <h2>Join Our Movement</h2>
+            <p class="section-lead">
+              Contribute acts of compassion at <strong>100&nbsp;TDG per hour</strong>, or <strong>1&nbsp;TDG per USD</strong>,
+              and help us co-create a regenerative economy. Every contribution is logged on-chain so anyone can track our
+              shared impact.
+            </p>
+            <p>
+              Whether you design systems, plant trees, mentor farmers, or storytell, there is room for your gifts. Learn
+              how we score contributions, mint TDG, and put capital to work for the Amazon rainforest and the people who
+              steward it.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Ways to Get Involved</h3>
+            <p>Start where you are—our community values compassion in action over pedigree.</p>
+            <ul>
+              <li><a class="text-link" href="https://agroverse.shop/" target="_blank" rel="noreferrer">Gift a chocolate bar</a>: every bar plants a tree in the Amazon you can follow on the map.</li>
+              <li><a class="text-link" href="/programs.html">Join or run a program</a>: schools and studios issue credentials, each with a tree.</li>
+              <li><a class="text-link" href="https://sophia.truesight.me" target="_blank" rel="noreferrer">Contribute your skills</a>: log compassionate actions to earn TDG governance tokens.</li>
+              <li><a class="text-link" href="/fundraisers.html">Back a fundraiser</a>: channel funds toward agroforestry and regenerative ventures.</li>
+            </ul>
+          </div>
         </div>
       </section>
 
       <!-- System health & statistics -->
       <section id="system-stats">
+        <p class="pill">Open books</p>
+        <h2>Ecosystem Statistics</h2>
+        <p class="section-lead">Treasury, assets and sales, pulled live from the DAO's public ledgers.</p>
         <div class="stats-grid" aria-label="Ecosystem statistics" id="stats-grid">
           <!-- Stats will be populated dynamically from exchange-rates.json -->
           <article class="stat-card">
@@ -401,62 +415,122 @@
         </div>
       </section>
 
-      <section id="movement">
-        <div class="split">
-          <div>
-            <h2>Join Our Movement</h2>
-            <p class="section-lead">
-              Contribute acts of compassion at <strong>100&nbsp;TDG per hour</strong>, or <strong>1&nbsp;TDG per USD</strong>,
-              and help us co-create a regenerative economy. Every contribution is logged on-chain so anyone can track our
-              shared impact.
-            </p>
-            <p>
-              Whether you design systems, plant trees, mentor farmers, or storytell, there is room for your gifts. Learn
-              how we score contributions, mint TDG, and put capital to work for the Amazon rainforest and the people who
-              steward it.
-            </p>
-          </div>
-          <div class="card">
-            <h3>Ways to Get Involved</h3>
-            <p>Start where you are—our community values compassion in action over pedigree.</p>
-            <ul>
-              <li>Log compassionate actions to earn TDG governance tokens.</li>
-              <li>Prototype open-source tools that make impact data auditable.</li>
-              <li>Channel liquidity toward agroforestry and regenerative ventures.</li>
-            </ul>
-          </div>
+      <section id="ecosystem-updates" class="ecosystem-updates-section" aria-labelledby="ecosystem-updates-heading">
+        <p class="pill">Community signal</p>
+        <h2 id="ecosystem-updates-heading">Recent ecosystem updates</h2>
+        <p class="section-lead">
+          Short summaries from published <strong>Beer Hall</strong> digests (git-backed). Full list and pagination on
+          <a class="text-link" href="beerhall/updates.html">Beer Hall digests</a>; source in
+          <a
+            class="text-link"
+            href="https://github.com/TrueSightDAO/ecosystem_change_logs"
+            target="_blank"
+            rel="noopener noreferrer"
+            >ecosystem_change_logs</a
+          >.
+        </p>
+        <div id="ecosystem-updates-root" class="ecosystem-updates-root">
+          <p class="ecosystem-updates-status">Loading recent updates…</p>
         </div>
       </section>
 
-      <section id="governance">
-        <p class="pill">Governed by the community</p>
-        <h2>How It Works</h2>
+      <section id="platform-services">
+        <p class="pill">Platform services</p>
+        <h2>Platform Services</h2>
         <p class="section-lead">
-          Our community-led workflow uncovers imbalances, imagines healing solutions, builds alternative business
-          models, and reinvests results back into people and the planet.
+          Three services power the DAO's operations. Each has its own domain and purpose.
         </p>
-        <div class="steps">
-          <article class="step-card">
-            <h3>Discover Problems</h3>
-            <p>Map the concrete bottlenecks facing our cacao stewards—fair pay, logistics, liquidity—and choose the one DAO members can unblock next.</p>
+
+        <div class="card-grid">
+          <article class="card card--media-top">
+            <div class="card-body">
+              <div class="pill">Sophia</div>
+              <h3>Autopilot — AI SRE &amp; Developer Assistant</h3>
+              <p>
+                An autonomous agent that manages DAO infrastructure, processes QR codes, files PRs, runs diagnostics,
+                and executes approved actions on behalf of verified governors. Lives on EC2, works in Telegram.
+              </p>
+              <ul>
+                <li>Infrastructure monitoring and incident response</li>
+                <li>QR code scanning and inventory tracking</li>
+                <li>Automated PR creation and code fixes</li>
+                <li>Oracle readings and attention direction</li>
+              </ul>
+              <div>
+                <a class="text-link" href="https://github.com/TrueSightDAO/truesight_autopilot" target="_blank" rel="noreferrer">Source →</a>
+                <span style="color: var(--muted);">·</span>
+                <a class="text-link" href="https://sophia.truesight.me" target="_blank" rel="noreferrer">Chat with Sophia</a>
+              </div>
+            </div>
           </article>
-          <article class="step-card">
-            <h3>Build to Solve</h3>
-            <p>Prototype the lean fix—new TDG scoring scripts, agroverse runs, or warehouse playbooks—and ship it openly so members can contribute.</p>
+
+          <article class="card card--media-top">
+            <div class="card-body">
+              <div class="pill">Edgar</div>
+              <h3>DAO Protocol API</h3>
+              <p>
+                The operational backbone. Every DAO action — contributions, inventory, sales, votes, credentialing —
+                flows through Edgar as a signed event. No API keys, just RSA-2048 signatures.
+              </p>
+              <ul>
+                <li>Submit signed events via <code>POST /dao/submit_contribution</code></li>
+                <li>Sandbox for experimenting with payloads</li>
+                <li>GAS proxy for cross-border DApp access</li>
+                <li>Stripe webhook handler for subscriptions</li>
+              </ul>
+              <div>
+                <a class="text-link" href="https://edgar.truesight.me" target="_blank" rel="noreferrer">edgar.truesight.me →</a>
+                <span style="color: var(--muted);">·</span>
+                <a class="text-link" href="https://dapp.truesight.me" target="_blank" rel="noreferrer">DApp Tools</a>
+              </div>
+            </div>
           </article>
-          <article class="step-card">
-            <h3>Generate Returns</h3>
-            <p>Move cacao, report impact, and circulate TDG so each pilot pays contributors, replenishes inventory, and grows transparent treasury value.</p>
-          </article>
-          <article class="step-card">
-            <h3>Transform Communities</h3>
-            <p>Recycle profits and lessons into the next experiment—fund guardians, expand Sunmint plots, and make the compassion flywheel spin faster.</p>
+
+          <article class="card card--media-top">
+            <div class="card-body">
+              <div class="pill">Perch</div>
+              <h3>Market Steward</h3>
+              <p>
+                Market intelligence and sentiment analysis. Perch ingests daily news, extracts sentiment entities,
+                and surfaces market signals to inform DAO strategy and treasury decisions.
+              </p>
+              <ul>
+                <li>Daily news ingestion and sentiment scoring</li>
+                <li>Entity correlation over time</li>
+                <li>Market signal generation for treasury ops</li>
+                <li>Backtesting and strategy evaluation</li>
+              </ul>
+              <div>
+                <a class="text-link" href="https://perch.truesight.me" target="_blank" rel="noreferrer">perch.truesight.me →</a>
+              </div>
+            </div>
           </article>
         </div>
       </section>
     </div>
     <div id="site-footer"></div>
 <script src="/js/footer.js"></script>
+  <script>
+    // Proof row: refresh tree + contributor counts from the daily stats snapshot.
+    fetch('/stats/current.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      if (!d) return;
+      var vals = {
+        trees: d.sunmint && d.sunmint.trees && d.sunmint.trees.total,
+        contributors: d.members && d.members.total_contributors
+      };
+      Object.keys(vals).forEach(function (k) {
+        var el = document.querySelector('[data-proof="' + k + '"]');
+        if (el && typeof vals[k] === 'number' && vals[k] > 0) el.textContent = vals[k].toLocaleString('en-US');
+      });
+    }).catch(function () {});
+    // Proof row shows whole dollars ("$14,021") instead of the stats grid's "14,021.08 USD".
+    document.querySelectorAll('.proof-value[data-key]').forEach(function (el) {
+      new MutationObserver(function () {
+        var m = el.textContent.match(/^([\d,]+)(\.\d+)?\s*USD$/);
+        if (m) el.textContent = '$' + Math.round(parseFloat((m[1] + (m[2] || '')).replace(/,/g, ''))).toLocaleString('en-US');
+      }).observe(el, { childList: true, characterData: true, subtree: true });
+    });
+  </script>
   <script>
       // Load exchange rates dynamically from Google Apps Script web service
       // Data is synced from Wix ExchangeRate collection to Google Sheet "Performance Statistics" tab
