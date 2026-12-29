@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-29T07:37:55Z",
+  "generated_at_utc": "2026-12-29T20:24:44Z",
   "regenerated_by": "https://github.com/TrueSightDAO/truesight_me_beta/blob/main/.github/workflows/stats-refresh.yml",
   "source_script": "https://github.com/TrueSightDAO/truesight_me_beta/blob/main/scripts/build_stats_current.py",
   "llms_orientation": "https://truesight.me/llms.txt",
@@ -8,7 +8,7 @@
     "mission": "Restore 25,000 hectares of Brazil's Amazon and Atlantic rainforests."
   },
   "members": {
-    "generated_at": "2026-12-29T04:08:47Z",
+    "generated_at": "2026-12-29T19:10:44Z",
     "total_contributors": 502,
     "total_tdg_controlled_sum": 2599041.94,
     "governors_count": 10,
@@ -97,7 +97,7 @@
     "directory_url": "https://truesight.me/members.html"
   },
   "treasury": {
-    "generated_at": "2026-12-29T06:49:07.869Z",
+    "generated_at": "2026-12-29T19:48:42.302Z",
     "schema_version": 5,
     "trigger": "cron",
     "currency_totals": {
@@ -206,12 +206,12 @@
         }
       },
       "AGL13 equity holdings": {
-        "total_quantity": 2221.53,
-        "total_value_usd": 2221.53,
+        "total_quantity": 2227.24,
+        "total_value_usd": 2227.24,
         "item_count": 1,
         "ledger_breakdown": {
           "AGL15": 2214.61,
-          "Main Ledger": 6.92
+          "Main Ledger": 12.63
         }
       },
       "AGL8 equity holdings": {
@@ -230,20 +230,20 @@
           "Main Ledger": 1.0
         }
       },
+      "Agroverse 70% Cacao Chocolate Bar 50g | Vivi Cacao Nibs | Kirsten 20261229 | San Francisco - AGL13": {
+        "total_quantity": 39.0,
+        "total_value_usd": 56.18,
+        "item_count": 1,
+        "ledger_breakdown": {
+          "AGL13": 39.0
+        }
+      },
       "Agroverse 70% Cacao Chocolate Block (Kilograms) #2 | Oscar Cacao Nibs | Kirsten 20261114 | San Francisco - MAIN": {
         "total_quantity": 2.5,
         "total_value_usd": 76.96,
         "item_count": 1,
         "ledger_breakdown": {
           "Main Ledger": 2.5
-        }
-      },
-      "Agroverse 71% Cacao Chocolate Block (Kilograms) #2 | Vivi Cacao Nibs | Kirsten 20261114 | San Francisco - AGL13": {
-        "total_quantity": 2.5,
-        "total_value_usd": 53.43,
-        "item_count": 1,
-        "ledger_breakdown": {
-          "AGL13": 2.5
         }
       },
       "Agroverse 81% Cacao Chocolate Bar 50g | Vivi Cacao Nibs | Kirsten 20261025 | San Francisco - AGL13": {
@@ -254,20 +254,20 @@
           "AGL13": 6.0
         }
       },
+      "Agroverse 81% Cacao Chocolate Bar 50g | Vivi Cacao Nibs | Kirsten 20261229 | San Francisco - AGL13": {
+        "total_quantity": 42.0,
+        "total_value_usd": 63.36,
+        "item_count": 1,
+        "ledger_breakdown": {
+          "AGL13": 42.0
+        }
+      },
       "Agroverse 81% Cacao Chocolate Block (Kilograms) #1 | Oscar Cacao Nibs | Kirsten 20261114 | San Francisco - MAIN": {
         "total_quantity": 2.5,
         "total_value_usd": 86.64,
         "item_count": 1,
         "ledger_breakdown": {
           "Main Ledger": 2.5
-        }
-      },
-      "Agroverse 81% Cacao Chocolate Block (Kilograms) #1 | Vivi Cacao Nibs | Kirsten 20261114 | San Francisco - AGL13": {
-        "total_quantity": 2.5,
-        "total_value_usd": 60.4,
-        "item_count": 1,
-        "ledger_breakdown": {
-          "AGL13": 2.5
         }
       },
       "Agroverse Retractable Banner": {
@@ -801,11 +801,11 @@
         }
       },
       "Joyberg kraft cash envelope 6.5x3.2in (per piece, Amazon 111-2611520-6121033)": {
-        "total_quantity": 89.0,
-        "total_value_usd": 6.27,
+        "total_quantity": 8.0,
+        "total_value_usd": 0.56,
         "item_count": 1,
         "ledger_breakdown": {
-          "Main Ledger": 89.0
+          "Main Ledger": 8.0
         }
       },
       "Joyberg kraft cash envelope 6.5x3.2in (per piece, Amazon 111-8856757-9215427)": {
@@ -1053,17 +1053,17 @@
   },
   "inventory": {
     "stores": {
-      "generated_at": "2026-12-29T07:28:44.056Z",
+      "generated_at": "2026-12-29T15:05:42.000Z",
       "store_count": 0,
       "line_items": 16
     },
     "partners": {
-      "generated_at": "2026-12-28T16:46:25.000Z",
+      "generated_at": "2026-12-29T15:05:42.000Z",
       "partner_count": 23
     }
   },
   "sunmint": {
-    "generated_at_utc": "2026-12-29T07:37:55Z",
+    "generated_at_utc": "2026-12-29T20:24:44Z",
     "source_script": "https://github.com/TrueSightDAO/truesight_me_beta/blob/main/scripts/build_stats_current.py",
     "schema": "sunmint_index/1",
     "north_star": {
