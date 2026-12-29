@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-28T22:56:10Z",
+  "generated_at_utc": "2026-12-29T07:37:55Z",
   "regenerated_by": "https://github.com/TrueSightDAO/truesight_me_beta/blob/main/.github/workflows/stats-refresh.yml",
   "source_script": "https://github.com/TrueSightDAO/truesight_me_beta/blob/main/scripts/build_stats_current.py",
   "llms_orientation": "https://truesight.me/llms.txt",
@@ -8,7 +8,7 @@
     "mission": "Restore 25,000 hectares of Brazil's Amazon and Atlantic rainforests."
   },
   "members": {
-    "generated_at": "2026-12-28T20:31:24Z",
+    "generated_at": "2026-12-29T04:08:47Z",
     "total_contributors": 502,
     "total_tdg_controlled_sum": 2599041.94,
     "governors_count": 10,
@@ -97,7 +97,7 @@
     "directory_url": "https://truesight.me/members.html"
   },
   "treasury": {
-    "generated_at": "2026-12-28T22:48:39.237Z",
+    "generated_at": "2026-12-29T06:49:07.869Z",
     "schema_version": 5,
     "trigger": "cron",
     "currency_totals": {
@@ -1009,11 +1009,11 @@
         }
       },
       "USD": {
-        "total_quantity": 7549.46,
-        "total_value_usd": 7549.46,
+        "total_quantity": 7549.28,
+        "total_value_usd": 7549.28,
         "item_count": 1,
         "ledger_breakdown": {
-          "Main Ledger": 2777.23,
+          "Main Ledger": 2777.04,
           "AGL6": 1369.59,
           "AGL15": 1236.24,
           "AGL14": 764.5,
@@ -1026,11 +1026,11 @@
         }
       },
       "USD - provisions for voting rights cash out": {
-        "total_quantity": 64.26,
-        "total_value_usd": 64.26,
+        "total_quantity": 64.45,
+        "total_value_usd": 64.45,
         "item_count": 1,
         "ledger_breakdown": {
-          "Main Ledger": 64.26
+          "Main Ledger": 64.45
         }
       },
       "USDT": {
@@ -1053,7 +1053,7 @@
   },
   "inventory": {
     "stores": {
-      "generated_at": "2026-12-28T16:46:25.000Z",
+      "generated_at": "2026-12-29T07:28:44.056Z",
       "store_count": 0,
       "line_items": 16
     },
@@ -1063,13 +1063,13 @@
     }
   },
   "sunmint": {
-    "generated_at_utc": "2026-12-28T22:56:10Z",
+    "generated_at_utc": "2026-12-29T07:37:55Z",
     "source_script": "https://github.com/TrueSightDAO/truesight_me_beta/blob/main/scripts/build_stats_current.py",
     "schema": "sunmint_index/1",
     "north_star": {
       "mission": "Restore 25,000 hectares of Brazil's Amazon and Atlantic rainforests.",
-      "progress_hectares": null,
-      "progress_pct": 0.0
+      "progress_hectares": 424.21,
+      "progress_pct": 1.6968
     },
     "trees": {
       "total": 776,
@@ -1091,7 +1091,27 @@
       "source": "https://raw.githubusercontent.com/TrueSightDAO/sunmint/main/trees/index.geojson"
     },
     "plots": {
-      "error": "plot index unavailable"
+      "total": 23,
+      "by_status": {
+        "planted": 1,
+        "proposed": 22
+      },
+      "total_hectares": 424.21,
+      "by_region": {
+        "Altamira, Para": 7,
+        "Medio Xingu, Para": 3,
+        "Uruara, Para": 2,
+        "Pacaja, Para": 2,
+        "Pacajá, Pará": 2,
+        "Medicilandia, Para": 1,
+        "Itajuibe, Bahia": 1,
+        "Itacare, Bahia": 1,
+        "Urucuca, Bahia, Brazil": 1,
+        "Urucuca, Bahia": 1,
+        "unknown": 1,
+        "Anapu, Pará": 1
+      },
+      "source": "https://raw.githubusercontent.com/TrueSightDAO/sunmint/main/plots/index.geojson"
     },
     "farms": {
       "total": 16,
