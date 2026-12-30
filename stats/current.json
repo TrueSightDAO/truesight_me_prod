@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-29T20:24:44Z",
+  "generated_at_utc": "2026-12-30T07:10:09Z",
   "regenerated_by": "https://github.com/TrueSightDAO/truesight_me_beta/blob/main/.github/workflows/stats-refresh.yml",
   "source_script": "https://github.com/TrueSightDAO/truesight_me_beta/blob/main/scripts/build_stats_current.py",
   "llms_orientation": "https://truesight.me/llms.txt",
@@ -8,7 +8,7 @@
     "mission": "Restore 25,000 hectares of Brazil's Amazon and Atlantic rainforests."
   },
   "members": {
-    "generated_at": "2026-12-29T19:10:44Z",
+    "generated_at": "2026-12-30T03:29:27Z",
     "total_contributors": 502,
     "total_tdg_controlled_sum": 2599041.94,
     "governors_count": 10,
@@ -97,7 +97,7 @@
     "directory_url": "https://truesight.me/members.html"
   },
   "treasury": {
-    "generated_at": "2026-12-29T19:48:42.302Z",
+    "generated_at": "2026-12-30T06:48:33.701Z",
     "schema_version": 5,
     "trigger": "cron",
     "currency_totals": {
@@ -617,11 +617,11 @@
         }
       },
       "Ceremonial Cacao Kraft Pouch - 20250219006 | Cacao Mass | 200 grams | Paulo 2024 | Santos 018-2025 016-2025 || Ilheus - AGL8 + 047-3175-3223 - San Francisco": {
-        "total_quantity": 156.0,
-        "total_value_usd": 2161.94,
+        "total_quantity": 155.0,
+        "total_value_usd": 2148.08,
         "item_count": 1,
         "ledger_breakdown": {
-          "AGL8": 156.0
+          "AGL8": 155.0
         }
       },
       "Ceremonial Cacao Kraft Pouch - Alibaba:269035810001023771": {
@@ -1009,28 +1009,28 @@
         }
       },
       "USD": {
-        "total_quantity": 7549.28,
-        "total_value_usd": 7549.28,
+        "total_quantity": 7530.29,
+        "total_value_usd": 7530.29,
         "item_count": 1,
         "ledger_breakdown": {
-          "Main Ledger": 2777.04,
+          "Main Ledger": 2764.02,
           "AGL6": 1369.59,
-          "AGL15": 1236.24,
+          "AGL15": 1198.28,
           "AGL14": 764.5,
-          "AGL8": 477.83,
+          "AGL8": 507.83,
           "AGL13": 392.06,
           "AGL10": 347.83,
-          "BEC": 93.12,
+          "BEC": 95.12,
           "AGL16": 75.07,
           "SEF1": 16.0
         }
       },
       "USD - provisions for voting rights cash out": {
-        "total_quantity": 64.45,
-        "total_value_usd": 64.45,
+        "total_quantity": 64.64,
+        "total_value_usd": 64.64,
         "item_count": 1,
         "ledger_breakdown": {
-          "Main Ledger": 64.45
+          "Main Ledger": 64.64
         }
       },
       "USDT": {
@@ -1053,7 +1053,7 @@
   },
   "inventory": {
     "stores": {
-      "generated_at": "2026-12-29T15:05:42.000Z",
+      "generated_at": "2026-12-29T22:29:01.557Z",
       "store_count": 0,
       "line_items": 16
     },
@@ -1063,7 +1063,7 @@
     }
   },
   "sunmint": {
-    "generated_at_utc": "2026-12-29T20:24:44Z",
+    "generated_at_utc": "2026-12-30T07:10:09Z",
     "source_script": "https://github.com/TrueSightDAO/truesight_me_beta/blob/main/scripts/build_stats_current.py",
     "schema": "sunmint_index/1",
     "north_star": {
@@ -1074,8 +1074,8 @@
     "trees": {
       "total": 776,
       "by_status": {
-        "LINKED": 66,
-        "NEW": 710
+        "LINKED": 68,
+        "NEW": 708
       },
       "by_species": {
         "Cacao - Forestero": 582,
@@ -1630,8 +1630,14 @@
     "interpretation_hint": "SunMint = the DAO's on-the-ground restoration evidence layer (trees, plots, farms) plus its media archive (MAP). Use this to answer 'how many trees have you planted?', 'how many plots / hectares?', 'which farms and where?', and 'what farm footage / videos / transcriptions exist?'. Progress toward the 25,000-hectare mission is plots.total_hectares vs 25000."
   },
   "recent_beerhall_digests": {
-    "total_entries": 140,
+    "total_entries": 141,
     "recent": [
+      {
+        "date": "2026-12-30",
+        "slug": "custom-bar-studio-plot-explorer-guardians-etsy-live",
+        "filename": "beer-hall_2026-12-30T052445Z_custom-bar-studio-plot-explorer-guardians-etsy-live.md",
+        "raw_url": "https://raw.githubusercontent.com/TrueSightDAO/ecosystem_change_logs/main/beer_hall/entries/beer-hall_2026-12-30T052445Z_custom-bar-studio-plot-explorer-guardians-etsy-live.md"
+      },
       {
         "date": "2026-12-22",
         "slug": "farms-trees-map-my-trees-guardian",
@@ -1685,12 +1691,6 @@
         "slug": "sophia-chat-client-shipped-firewall-guide",
         "filename": "beer-hall_2026-11-05T053944Z_sophia-chat-client-shipped-firewall-guide.md",
         "raw_url": "https://raw.githubusercontent.com/TrueSightDAO/ecosystem_change_logs/main/beer_hall/entries/beer-hall_2026-11-05T053944Z_sophia-chat-client-shipped-firewall-guide.md"
-      },
-      {
-        "date": "2026-11-03",
-        "slug": "mlte-pipeline-shipped-sales-webhook-fixed",
-        "filename": "beer-hall_2026-11-03T054614Z_mlte-pipeline-shipped-sales-webhook-fixed.md",
-        "raw_url": "https://raw.githubusercontent.com/TrueSightDAO/ecosystem_change_logs/main/beer_hall/entries/beer-hall_2026-11-03T054614Z_mlte-pipeline-shipped-sales-webhook-fixed.md"
       }
     ],
     "full_archive_url": "https://truesight.me/stats/beerhall_archive.json",
