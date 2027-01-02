@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2027-01-02T07:00:35Z",
+  "generated_at_utc": "2027-01-02T18:40:59Z",
   "regenerated_by": "https://github.com/TrueSightDAO/truesight_me_beta/blob/main/.github/workflows/stats-refresh.yml",
   "source_script": "https://github.com/TrueSightDAO/truesight_me_beta/blob/main/scripts/build_stats_current.py",
   "llms_orientation": "https://truesight.me/llms.txt",
@@ -8,7 +8,7 @@
     "mission": "Restore 25,000 hectares of Brazil's Amazon and Atlantic rainforests."
   },
   "members": {
-    "generated_at": "2027-01-02T03:30:20Z",
+    "generated_at": "2027-01-02T17:44:58Z",
     "total_contributors": 502,
     "total_tdg_controlled_sum": 2600183.94,
     "governors_count": 10,
@@ -97,7 +97,7 @@
     "directory_url": "https://truesight.me/members.html"
   },
   "treasury": {
-    "generated_at": "2027-01-02T06:48:47.912Z",
+    "generated_at": "2027-01-02T17:48:35.695Z",
     "schema_version": 5,
     "trigger": "cron",
     "currency_totals": {
@@ -1053,17 +1053,17 @@
   },
   "inventory": {
     "stores": {
-      "generated_at": "2027-01-01T15:01:28.000Z",
+      "generated_at": "2027-01-02T13:48:47.000Z",
       "store_count": 0,
       "line_items": 16
     },
     "partners": {
-      "generated_at": "2027-01-01T15:01:28.000Z",
+      "generated_at": "2027-01-02T13:48:47.000Z",
       "partner_count": 23
     }
   },
   "sunmint": {
-    "generated_at_utc": "2027-01-02T07:00:35Z",
+    "generated_at_utc": "2027-01-02T18:40:59Z",
     "source_script": "https://github.com/TrueSightDAO/truesight_me_beta/blob/main/scripts/build_stats_current.py",
     "schema": "sunmint_index/1",
     "north_star": {
@@ -1072,13 +1072,13 @@
       "progress_pct": 1.6968
     },
     "trees": {
-      "total": 798,
+      "total": 897,
       "by_status": {
         "LINKED": 171,
-        "NEW": 627
+        "NEW": 726
       },
       "by_species": {
-        "Cacao - Forestero": 604,
+        "Cacao - Forestero": 703,
         "Cacau - Hybrid": 114,
         "Cacao - Criolla": 61,
         "Cumaru": 10,
