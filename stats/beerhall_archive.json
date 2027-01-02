@@ -1,9 +1,15 @@
 {
-  "generated_at_utc": "2027-01-01T20:25:46Z",
+  "generated_at_utc": "2027-01-02T07:00:36Z",
   "source": "https://api.github.com/repos/TrueSightDAO/ecosystem_change_logs/contents/beer_hall/entries?ref=main",
   "interpretation_hint": "Every Beer Hall digest ever published, sorted newest-first. Each entry: date, slug, filename, raw_url. Use the slug as a quick topic hint; fetch raw_url for the full markdown body. For headline numbers + the 10 most-recent entries, fetch https://truesight.me/stats/current.json instead.",
-  "total_entries": 142,
+  "total_entries": 143,
   "entries": [
+    {
+      "date": "2027-01-02",
+      "slug": "credential-pages-tree-photo-plot-map-link",
+      "filename": "beer-hall_2027-01-02T051412Z_credential-pages-tree-photo-plot-map-link.md",
+      "raw_url": "https://raw.githubusercontent.com/TrueSightDAO/ecosystem_change_logs/main/beer_hall/entries/beer-hall_2027-01-02T051412Z_credential-pages-tree-photo-plot-map-link.md"
+    },
     {
       "date": "2027-01-01",
       "slug": "cert-wording-fix-santos-production-rates",

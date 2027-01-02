@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2027-01-01T20:25:46Z",
+  "generated_at_utc": "2027-01-02T07:00:35Z",
   "regenerated_by": "https://github.com/TrueSightDAO/truesight_me_beta/blob/main/.github/workflows/stats-refresh.yml",
   "source_script": "https://github.com/TrueSightDAO/truesight_me_beta/blob/main/scripts/build_stats_current.py",
   "llms_orientation": "https://truesight.me/llms.txt",
@@ -8,7 +8,7 @@
     "mission": "Restore 25,000 hectares of Brazil's Amazon and Atlantic rainforests."
   },
   "members": {
-    "generated_at": "2027-01-01T18:31:50Z",
+    "generated_at": "2027-01-02T03:30:20Z",
     "total_contributors": 502,
     "total_tdg_controlled_sum": 2600183.94,
     "governors_count": 10,
@@ -97,7 +97,7 @@
     "directory_url": "https://truesight.me/members.html"
   },
   "treasury": {
-    "generated_at": "2027-01-01T19:48:37.463Z",
+    "generated_at": "2027-01-02T06:48:47.912Z",
     "schema_version": 5,
     "trigger": "cron",
     "currency_totals": {
@@ -552,11 +552,11 @@
         }
       },
       "Cacao Tree To Be Planted": {
-        "total_quantity": 467.0,
-        "total_value_usd": -700.5,
+        "total_quantity": 465.0,
+        "total_value_usd": -697.5,
         "item_count": 1,
         "ledger_breakdown": {
-          "Main Ledger": 467.0
+          "Main Ledger": 465.0
         }
       },
       "Canopy 4ft X 6ft with 2 years warranty": {
@@ -1009,13 +1009,13 @@
         }
       },
       "USD": {
-        "total_quantity": 7652.11,
-        "total_value_usd": 7652.11,
+        "total_quantity": 7653.12,
+        "total_value_usd": 7653.12,
         "item_count": 1,
         "ledger_breakdown": {
-          "Main Ledger": 2885.84,
+          "Main Ledger": 2895.84,
           "AGL6": 1369.59,
-          "AGL15": 1198.28,
+          "AGL15": 1189.29,
           "AGL14": 764.5,
           "AGL8": 507.83,
           "AGL13": 392.06,
@@ -1063,7 +1063,7 @@
     }
   },
   "sunmint": {
-    "generated_at_utc": "2027-01-01T20:25:46Z",
+    "generated_at_utc": "2027-01-02T07:00:35Z",
     "source_script": "https://github.com/TrueSightDAO/truesight_me_beta/blob/main/scripts/build_stats_current.py",
     "schema": "sunmint_index/1",
     "north_star": {
@@ -1072,13 +1072,13 @@
       "progress_pct": 1.6968
     },
     "trees": {
-      "total": 776,
+      "total": 798,
       "by_status": {
-        "LINKED": 167,
-        "NEW": 609
+        "LINKED": 171,
+        "NEW": 627
       },
       "by_species": {
-        "Cacao - Forestero": 582,
+        "Cacao - Forestero": 604,
         "Cacau - Hybrid": 114,
         "Cacao - Criolla": 61,
         "Cumaru": 10,
@@ -1630,8 +1630,14 @@
     "interpretation_hint": "SunMint = the DAO's on-the-ground restoration evidence layer (trees, plots, farms) plus its media archive (MAP). Use this to answer 'how many trees have you planted?', 'how many plots / hectares?', 'which farms and where?', and 'what farm footage / videos / transcriptions exist?'. Progress toward the 25,000-hectare mission is plots.total_hectares vs 25000."
   },
   "recent_beerhall_digests": {
-    "total_entries": 142,
+    "total_entries": 143,
     "recent": [
+      {
+        "date": "2027-01-02",
+        "slug": "credential-pages-tree-photo-plot-map-link",
+        "filename": "beer-hall_2027-01-02T051412Z_credential-pages-tree-photo-plot-map-link.md",
+        "raw_url": "https://raw.githubusercontent.com/TrueSightDAO/ecosystem_change_logs/main/beer_hall/entries/beer-hall_2027-01-02T051412Z_credential-pages-tree-photo-plot-map-link.md"
+      },
       {
         "date": "2027-01-01",
         "slug": "cert-wording-fix-santos-production-rates",
@@ -1685,12 +1691,6 @@
         "slug": "past-harvests-merchant-feed-tree-digest",
         "filename": "beer-hall_2026-11-09T050754Z_past-harvests-merchant-feed-tree-digest.md",
         "raw_url": "https://raw.githubusercontent.com/TrueSightDAO/ecosystem_change_logs/main/beer_hall/entries/beer-hall_2026-11-09T050754Z_past-harvests-merchant-feed-tree-digest.md"
-      },
-      {
-        "date": "2026-11-07",
-        "slug": "500g-cacao-mass-bar-live",
-        "filename": "beer-hall_2026-11-07T050354Z_500g-cacao-mass-bar-live.md",
-        "raw_url": "https://raw.githubusercontent.com/TrueSightDAO/ecosystem_change_logs/main/beer_hall/entries/beer-hall_2026-11-07T050354Z_500g-cacao-mass-bar-live.md"
       }
     ],
     "full_archive_url": "https://truesight.me/stats/beerhall_archive.json",
