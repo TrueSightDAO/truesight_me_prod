@@ -391,6 +391,15 @@
     });
   }
 
+  // github.com/<owner>/<repo>/(tree|blob)/<ref>/<path> is an HTML page; the
+  // image bytes live at raw.githubusercontent.com/<owner>/<repo>/<ref>/<path>.
+  function githubRawUrl(url) {
+    if (!url) return '';
+    var m = url.match(/^https?:\/\/github\.com\/([^\/]+)\/([^\/]+)\/(?:tree|blob|raw)\/([^\/]+)\/(.+)$/);
+    if (m) return 'https://raw.githubusercontent.com/' + m[1] + '/' + m[2] + '/' + m[3] + '/' + m[4];
+    return /^https?:\/\//.test(url) ? url : '';
+  }
+
   function renderCredential(manifest) {
     var rawFragment = (window.location.hash || '').replace(/^#/, '').trim();
     var errEl = document.getElementById('credential-error');
@@ -579,8 +588,19 @@
             var mapUrl = 'https://truesight.me/sunmint/plots/?qr=' + encodeURIComponent(pkHash);
             var sec = document.createElement('section');
             sec.className = 'credential-section credential-tree';
+            // Gary 2027-01-02: show the tree's photo (the SunMint planting photo
+            // carried on the tree record), linked to the tree on the map.
+            var lin = tree.lineage || {};
+            var photo = githubRawUrl(lin.seedling_photo_url || '');
+            var photoHtml = photo
+              ? '<a class="credential-tree-photo" href="' + mapUrl + '">' +
+                  '<img src="' + escapeHtml(photo) + '" alt="Photo of the tree planted for this credential" loading="lazy" ' +
+                  'style="display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:0.75rem 0;" ' +
+                  'onerror="this.parentNode.style.display=\'none\'" /></a>'
+              : '';
             sec.innerHTML = '<h2>🌳 A tree was planted for this credential</h2>' +
               '<p>A tree was planted in the Amazon rainforest in honour of this credential.</p>' +
+              photoHtml +
               '<div class="credential-downloads">' +
                 '<a class="btn-link" href="' + mapUrl + '">See the tree on the map →</a>' +
                 '<a class="btn-link secondary" href="' + qrUrl + '">Tree provenance →</a>' +
