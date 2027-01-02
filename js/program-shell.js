@@ -265,12 +265,15 @@
     var bits = [kindLabel];
     if (species) bits.push('<span class="event-theme">' + escapeHtml(species) + '</span>');
     // Link out to the item's public record. A per-tree QR (qr_code / tree_id)
-    // points at the QR page; otherwise fall back to the public Impact Map,
+    // points at the tree on the SunMint plot map; otherwise fall back to the public Impact Map,
     // where every planted tree already lives independent of this program.
-    var qr = payload.qr_code || payload.tree_id || ev.qr_code || '';
-    var href = qr
-      ? 'https://truesight.me/qr/?id=' + encodeURIComponent(qr)
-      : 'https://truesight.me/sunmint.html';
+    var qrCode = payload.qr_code || ev.qr_code || '';
+    var qr = qrCode || payload.tree_id || '';
+    var href = qrCode
+      ? 'https://truesight.me/sunmint/plots/?qr=' + encodeURIComponent(qrCode)
+      : (payload.tree_id
+        ? 'https://truesight.me/sunmint/plots/?tree=' + encodeURIComponent(payload.tree_id)
+        : 'https://truesight.me/sunmint.html');
     var linkLabel = qr ? 'View tree \u2192' : 'View on Impact Map \u2192';
     return '<li><time>' + escapeHtml(when) + '</time> \u00b7 ' + bits.join(' \u00b7 ') +
       ' \u00b7 <a href="' + href + '" target="_blank" rel="noopener noreferrer">' + linkLabel + '</a></li>';
@@ -570,12 +573,18 @@
           .then(function (r) { return r.ok ? r.json() : fetch(treeFallback).then(function (r2) { return r2.ok ? r2.json() : null; }); })
           .then(function (tree) {
             if (!tree || tree.asset_type !== 'tree') return;
+            // Gary 2027-01-02: lead with the tree on the SunMint plot map (photo,
+            // guardian, plot); the provenance page stays as the second link.
             var qrUrl = 'https://truesight.me/qr/?id=' + encodeURIComponent(pkHash);
+            var mapUrl = 'https://truesight.me/sunmint/plots/?qr=' + encodeURIComponent(pkHash);
             var sec = document.createElement('section');
             sec.className = 'credential-section credential-tree';
             sec.innerHTML = '<h2>🌳 A tree was planted for this credential</h2>' +
-              '<p>A cacao tree was issued in honour of this credential.</p>' +
-              '<p><a class="btn-link" href="' + qrUrl + '">View the tree &amp; its provenance →</a></p>';
+              '<p>A tree was planted in the Amazon rainforest in honour of this credential.</p>' +
+              '<div class="credential-downloads">' +
+                '<a class="btn-link" href="' + mapUrl + '">See the tree on the map →</a>' +
+                '<a class="btn-link secondary" href="' + qrUrl + '">Tree provenance →</a>' +
+              '</div>';
             var header = bodyEl.querySelector('.credential-header');
             if (header && header.nextSibling) bodyEl.insertBefore(sec, header.nextSibling);
             else bodyEl.appendChild(sec);
